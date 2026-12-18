@@ -1,9 +1,9 @@
 # Quellcode-Sicherung · Português
 
-Stand: 18.12.2026 · ChatGPT Sites, veröffentlichte Version **15**.
+Historischer Ausgangsstand: 18.12.2026 · ChatGPT Sites, veröffentlichte Version **15**.
 Quellcommit im getrennten Sites-Repository: `3973fc5f558d976004c8d2a972912481f95c7962`.
 
-Dieses Repository ist eine Momentaufnahme, kein automatisches Deployment. Die 71 versionierten Dateien des Quellcommits liegen unter ihren ursprünglichen Pfaden. Nur dieses Dokument ist zusätzlich. Die ursprüngliche Projektdokumentation steht in [README.md](README.md) und [STORIES.md](STORIES.md); die dortigen Betriebsangaben betreffen das Original, nicht diesen öffentlichen Export.
+Das Repository ist jetzt die führende Codebasis. Es gilt [AGENTS.md](AGENTS.md). Die nachstehenden Angaben dokumentieren die erstmalige Übernahme aus Sites v15. Spätere Änderungen stehen in der Git-Historie.
 
 ## Inhalt
 
@@ -20,7 +20,7 @@ Mit Node.js 24 und npm: `npm ci`, dann `npm test` und `npm run build`. `npm run 
 
 ## Platzhalter der öffentlichen Sicherung
 
-Die Logik entspricht dem Quellcommit. Die folgenden Werte sind absichtlich ersetzt. Bei einer Wiederherstellung ausschließlich in einer **privaten Arbeitskopie** konfigurieren. Beim Anschluss an den bisherigen Lernstand unbedingt dieselbe Benutzer-ID beibehalten.
+Die Ausgangsversion entspricht dem damaligen Quellcommit. Die folgenden Werte sind absichtlich ersetzt. Bei einer Wiederherstellung ausschließlich in einer **privaten Arbeitskopie** konfigurieren. Beim Anschluss an den bisherigen Lernstand unbedingt dieselbe Benutzer-ID beibehalten.
 
 | Platzhalter | Herkunft im Original |
 | --- | --- |

@@ -1,0 +1,8 @@
+# Português – verbindlicher Ablauf
+
+1. Die zentrale Codebasis ist `1FcAtti/lernapp-`, Branch `main`. Zu Beginn den aktuellen GitHub-Stand holen, parallele Änderungen respektieren. Keine isolierten Änderungen an einer Sites-Kopie.
+2. Keine personenbezogenen Daten, echten IDs, Backups, Tokens, Prüfsummen von Secrets oder .env-Dateien ins öffentliche Repository. Die Platzhalter in SICHERUNG.md bleiben erhalten.
+3. Trainer und Insel-Einstieg benutzen dasselbe SRS. Neue Bewertungen nur über `public.sync_offline_progress`; keine Phasenwerte aus dem Client übernehmen. Historische Skripte nicht erneut anwenden. Keine Reparatur von Lernständen ohne separaten Auftrag.
+4. Nach jeder fertigen Änderung Tests (`npm ci`, `npm test`, `npm run build`, bei Datenbankänderungen zusätzlich isolierte SQL-Tests mit ROLLBACK) ausführen. Vollständigen Quellstand inklusive Tests, Migrationen und Doku prüfen, auf GitHub übertragen und main-SHA bestätigen. Niemals fremde Änderungen wegdrücken.
+5. Nur den bestätigten GitHub-Commit für die bestehende private Site verwenden. Mit frischem privatem Checkout und rekursivem GitHub-Tree-JSON des Commits: `node scripts/stage-sites.mjs <checkout> <tree.json> <commit-sha>`. Tests und Build dort wiederholen. Nur die neuen, geprüften Migrationen transaktional installieren, keine Altdaten ändern. Die zugehörige Insel-Migration liegt in `1FcAtti/ilha-do-portugues:db/trainer-reviews.sql`.
+6. Erst dann im vorhandenen Sites-Projekt speichern, deployen, URL und Version kontrollieren. Bei Fehler nicht als veröffentlicht melden. Ein beliebiger GitHub-Push löst allein kein Deployment aus.

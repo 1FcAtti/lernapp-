@@ -21,7 +21,7 @@ test('only a due successful review OUT of 6 permanently finishes a card, keeping
  assert.equal(entered.phase,6);assert.equal(entered.mastered_at,undefined);
  assert.equal(entered.next_review_at,'2026-10-31T12:00:00.000Z');
  assert.equal(reviewTransition(entered,true,'2026-10-31T11:59:59Z').mastered_at,undefined);
- assert.equal(reviewTransition(entered,false,entered.next_review_at).phase,1);
+ assert.equal(reviewTransition(entered,false,entered.next_review_at).phase,5);
  const done=reviewTransition(entered,true,entered.next_review_at);
  assert.equal(done.mastered_at,entered.next_review_at);
  assert.equal(isDue(done,Date.parse('2030-01-01')),false);

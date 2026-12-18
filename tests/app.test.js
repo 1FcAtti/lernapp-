@@ -15,7 +15,7 @@ const source=(await readFile(new URL('../web/app.js',import.meta.url),'utf8')).r
 const userA=SINGLE_USER;
 const fresh=()=>({cards:structuredClone(cards),progress:new Map(),events:[],imports:[],failAfterCommit:false});
 function createApp({stored={},backend=fresh(),profile=userA}={}){
-  const state=new Map(Object.entries(stored)),surfaces={};
+  const state=new Map(Object.entries(stored)),surfaces={},signals={};
   for(const id of ['app','data-status','brand','account','notice'])surfaces[id]={innerHTML:'',textContent:'',hidden:false,classList:{toggle(){}},handlers:{},addEventListener(name,fn){this.handlers[name]=fn;}};
   const actor=userA;
   const key=id=>actor.id+':'+id;
@@ -25,9 +25,9 @@ function createApp({stored={},backend=fresh(),profile=userA}={}){
     installPWA(){},getSyncStatus:()=>({connection:'Online',pending:0}),saveUI:async()=>{},loadUI:async()=>null,
     synchronize:async()=>({cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()]),events:structuredClone(backend.events),imports:structuredClone(backend.imports)}),
     location:{hash:'',pathname:'/',search:''},
-    document:{hidden:false,querySelector:s=>surfaces[s.slice(1)],addEventListener(){}},
+    document:{hidden:false,querySelector:s=>surfaces[s.slice(1)],addEventListener(k,fn){signals[k]=fn;}},
     localStorage:{getItem:k=>state.get(k)||null,setItem:(k,v)=>state.set(k,v)},
-    window:{scrollTo(){},addEventListener(){},history:{replaceState(){}}},setTimeout,clearTimeout,setInterval(){},console,
+    window:{scrollTo(){},addEventListener(k,fn){signals[k]=fn;},history:{replaceState(){}}},setTimeout,clearTimeout,setInterval(){},console,
     loadProfile:async()=>{if(profile instanceof Error)throw profile;return profile;},
     loadLearning:async()=>({cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()].filter(p=>p.user_id===userA.id)),events:structuredClone(backend.events.filter(e=>e.user_id===userA.id)),imports:structuredClone(backend.imports.filter(i=>i.user_id===userA.id))}),
     markSeen:async id=>structuredClone(mark(id)),
@@ -47,7 +47,7 @@ function createApp({stored={},backend=fresh(),profile=userA}={}){
     }
   });
   vm.runInContext(source,context);
-  return {app:surfaces.app,state,backend,notice:surfaces.notice,
+  return {trigger:key=>signals[key](),app:surfaces.app,state,backend,notice:surfaces.notice,
     async ready(){await new Promise(r=>setTimeout(r,0));},
     async click(action,category,phase){await surfaces.app.handlers.click({target:{closest:()=>({dataset:{action,category,phase},disabled:false})}});},
     input(value,id='answer'){surfaces.app.handlers.input({target:{id,value}});},
@@ -128,9 +128,9 @@ test('client has no authentication dependency and uses only private same-origin 
 });
 test('phase 1/2 correction blocks navigation, survives reload, accepts accents, and queues phase 1 only',async()=>{
  const t=createApp();await t.ready();await t.click('category','Unregelmäßige Verben');await t.click('flip');await t.click('wrong');
- assert.match(t.app.innerHTML,/Einmal selbst schreiben/);assert.equal(t.backend.events.length,0);
+ assert.match(t.app.innerHTML,/Einmal selbst schreiben/);assert.equal(t.backend.events.length,1);
  await t.click('next');await t.click('home');await t.click('right');assert.equal(t.saved().session.index,0);assert.ok(t.saved().session.correction);
- t.input('falsch','correction-answer');await t.click('check-correction');assert.match(t.app.innerHTML,/Noch nicht ganz/);assert.equal(t.backend.events.length,0);
+ t.input('falsch','correction-answer');await t.click('check-correction');assert.match(t.app.innerHTML,/Noch nicht ganz/);assert.equal(t.backend.events.length,1);
  const reloaded=createApp({stored:Object.fromEntries(t.state),backend:t.backend});await reloaded.ready();assert.match(reloaded.app.innerHTML,/Einmal selbst schreiben/);
  reloaded.input(' IR!!! ','correction-answer');await reloaded.click('check-correction');assert.equal(reloaded.backend.events.length,1);assert.equal(reloaded.backend.events[0].correct,false);assert.equal(reloaded.saved().session.index,1);assert.equal(reloaded.saved().session.ids[4],1);
  const phase2=fresh();phase2.progress.set(userA.id+':1',{...learning.cardProgress(1,new Map()),user_id:userA.id,phase:2});
@@ -155,4 +155,29 @@ test('Completed is separate from the six phases and includes only confirmed comp
  assert.ok(!a.app.innerHTML.includes('data-card-id="'+cards[1].id+'"'));
  a.input('andereswort','finished-query');assert.match(a.app.innerHTML,/Keine passenden/);
  await a.click('finished-close');assert.match(a.app.innerHTML,/Deine sechs Lernphasen/);
+});
+
+test('island entry and standalone trainer: refresh running rounds on focus, pageshow, visibility and restore',async()=>{
+ const backend=fresh(),ids=backend.cards.slice(0,4).map(c=>c.id);
+ for(const [i,id] of ids.entries())backend.progress.set(userA.id+':'+id,{...learning.cardProgress(id,new Map()),
+  user_id:userA.id,phase:3+i,next_review_at:'2021-01-01T00:00:00Z',first_seen_at:'2020-01-01T00:00:00Z'});
+ const trainer=createApp({backend}),island=createApp({backend});
+ await Promise.all([trainer.ready(),island.ready()]);
+ await trainer.click('due');await island.click('due');
+ const abandoned=Object.fromEntries(trainer.state);
+ for(const [i,signal] of ['focus','pageshow','visibilitychange','trainer-review-confirmed'].entries()){
+  const [from,to]=i%2?[trainer,island]:[island,trainer];
+  assert.equal(from.saved().session.ids[from.saved().session.index],ids[i]);
+  await from.click('flip');await from.click(i===1?'right':'wrong');
+  assert.equal(backend.events.length,i+1);
+  assert.equal(backend.progress.get(userA.id+':'+ids[i]).phase,[2,5,4,5][i]);
+  await to.trigger(signal);
+  const current=to.saved().session;
+  assert.equal(current.ids[current.index],backend.cards[i+1].id);
+  assert.ok(!current.ids.includes(ids[i]));
+  await from.click('next');
+ }
+ const restored=createApp({stored:abandoned,backend});await restored.ready();
+ assert.deepEqual(restored.saved().session.ids,backend.cards.slice(4).map(c=>c.id));
+ assert.equal(backend.events.length,4);
 });

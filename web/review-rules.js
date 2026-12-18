@@ -1,7 +1,7 @@
 import {isDue} from './learning.js';
 export const INTERVAL_DAYS=[1,2,5,10,15,30];
 export const PHASE1_PAUSE=30*60*1000;
-// Pure transition: merely loading/updating content never invokes this function.
+// Offline preview only. Supabase computes each transition from its locked row.
 export function reviewTransition(old,correct,date){
  const now=Date.parse(date),due=isDue(old,now);
  let phase=old.phase,next_review_at=old.next_review_at,phase1_correct_streak=old.phase1_correct_streak||0;
@@ -14,7 +14,7 @@ export function reviewTransition(old,correct,date){
    else{phase1_correct_streak=1;next_review_at=new Date(now+PHASE1_PAUSE).toISOString();}
   }
  }else{
-  phase=correct?(due?Math.min(old.phase+1,6):old.phase):1;
+  phase=correct?(due?Math.min(old.phase+1,6):old.phase):Math.max(1,old.phase-1);
   phase1_correct_streak=0;
   if(!correct||due)next_review_at=new Date(now+INTERVAL_DAYS[phase-1]*86400000).toISOString();
  }

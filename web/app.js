@@ -5,7 +5,7 @@ import { loadProfile, loadLearning, markSeen, reviewCard, importLegacy, synchron
 import {installPWA} from './pwa.js';
 import {cardProgress,isDue,completedTests} from './learning.js';
 import {phaseGroups,reviewTime,nextReviewLabel,completedCards,finishedCategory} from './phase-view.js';
-import {practiceAnswers,matchesAnswer,reviewedStep,finishLearningReview} from './practice.js';
+import {practiceAnswers,matchesAnswer,reviewedStep,finishLearningReview,refreshDueRound} from './practice.js';
 import {speakPortuguese,stopSpeech} from './speech.js';
 
 const app = document.querySelector('#app');
@@ -16,7 +16,7 @@ function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)
 function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageAvailable = false; } }
 let user=null, direction='de-pt', seen=new Set(), history=[], previous=[], session=null;
 let cards=[], byId=new Map(), progressRows=new Map(), cloudImports=[], sourceStatus='';
-let busy=false, syncing=false, epoch=0, legacySource='';
+let busy=false, syncing=false, refreshRequested=false, epoch=0, legacySource='';
 let selectedPhase=null,finished=null;
 const stories=createStories({app, snapshot:()=>({cards,progressRows}),home:goHome, refresh:async()=>{const snapshot=await synchronize(true);if(snapshot)await useSnapshot(snapshot);},notify:inform});
 const notice=document.querySelector('#notice');
@@ -44,7 +44,7 @@ function categories() { return [...new Set(cards.map(c=>c.category))].sort((a,b)
 function directionLabel() { return direction === 'de-pt' ? 'Deutsch → Português' : 'Português → Deutsch'; }
 function categoryCards(category) { return cards.filter(c=>c.category===category); }
 function progress(value,max) { return `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}" aria-label="Fortschritt"><span style="width:${max?value/max*100:0}%"></span></div>`; }
-function goHome() { stories.close(); if(session?.pending||session?.correction){inform('Bitte schließe zuerst die offene Lernübung ab.',true);return;} stopSpeech();selectedPhase=null;finished=null;session=null; persist(); render(); window.scrollTo(0,0);sync(); }
+function goHome() { stories.close(); if(session?.pending||session?.correction){inform('Bitte schließe zuerst die offene Lernübung ab.',true);return;} stopSpeech();selectedPhase=null;finished=null;session=null; persist(); render(); window.scrollTo(0,0);sync(true); }
 function home() {
   const totalSeen = cards.filter(c=>seen.has(c.id)).length;
   app.innerHTML = `${legacyBanner()}<section class="hero"><div><div class="eyebrow"><span></span> DEIN PORTUGIESISCH. DEIN TEMPO.</div><h1>Ein bisschen.<br><em>Jeden Tag.</em></h1><p>Vom ersten Wort zum nächsten Gespräch.<br>Deine Karteikarten für den Alltag in Brasilien.</p></div><div class="overview"><span class="tiny">DEIN FORTSCHRITT</span><div class="big-number">${totalSeen}<span> / ${cards.length}</span></div><p>Karten aufgedeckt</p>${progress(totalSeen,cards.length)}<span class="footnote">Alles zählt. Auch fünf Minuten.</span></div></section>
@@ -80,7 +80,7 @@ function cardHtml(card, revealed, test) {
 function learning() {
   const card=currentCard();
   const retryAt=session.retrySteps?.[session.index]||0,waiting=retryAt>Date.now();
-  app.innerHTML=`<div class="study-shell"><div class="study-toolbar"><button class="text-button" data-action="home">← Kategorien</button><button class="direction" data-action="direction" aria-label="Sprachrichtung wechseln">⇄ ${directionLabel()}</button></div><div class="study-title"><span class="eyebrow">DEINE LERNRUNDE</span><h1>${esc(session.category)}</h1><div class="study-counter"><span>Karte ${session.index+1} von ${session.ids.length}</span><span>${new Set(session.ids.filter(id=>seen.has(id))).size} aufgedeckt</span></div>${progress(session.index+1,session.ids.length)}</div>${phaseInfo(card.id)}${waiting?`<section class="retry-pause"><h2>Kurz sacken lassen.</h2><p>In dieser Runde ist keine andere Karte mehr übrig. Dieser Versuch ist ab ${new Date(retryAt).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} bereit.</p><button class="primary" data-action="resume-retry">Noch einmal prüfen</button></section>`:`${cardHtml(card,session.revealed,false)}${session.revealed&&!reviewedStep(session)?gradingButtons():reviewedStep(session)?'<p class="study-tip">✓ Bewertung lokal gespeichert</p>':''}`}<nav class="navigation" aria-label="Kartennavigation"><button class="secondary" data-action="prev" ${session.index===0||session.correction?'disabled':''}>← Zurück</button><button class="primary" data-action="${session.index===session.ids.length-1?'home':'next'}" ${session.correction?'disabled':''}>${session.index===session.ids.length-1?'Zur Übersicht ✓':'Nächste Karte →'}</button></nav><p class="study-tip">Erst selbst übersetzen. Dann aufdecken.</p></div>`;
+  app.innerHTML=`<div class="study-shell"><div class="study-toolbar"><button class="text-button" data-action="home">← Kategorien</button><button class="direction" data-action="direction" aria-label="Sprachrichtung wechseln">⇄ ${directionLabel()}</button></div><div class="study-title"><span class="eyebrow">DEINE LERNRUNDE</span><h1>${esc(session.category)}</h1><div class="study-counter"><span>Karte ${session.index+1} von ${session.ids.length}</span><span>${new Set(session.ids.filter(id=>seen.has(id))).size} aufgedeckt</span></div>${progress(session.index+1,session.ids.length)}</div>${phaseInfo(card.id)}${waiting?`<section class="retry-pause"><h2>Kurz sacken lassen.</h2><p>In dieser Runde ist keine andere Karte mehr übrig. Dieser Versuch ist ab ${new Date(retryAt).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} bereit.</p><button class="primary" data-action="resume-retry">Noch einmal prüfen</button></section>`:`${cardHtml(card,session.revealed,false)}${session.revealed&&!reviewedStep(session)?gradingButtons():reviewedStep(session)?'<p class="study-tip">✓ Bewertung gespeichert</p>':''}`}<nav class="navigation" aria-label="Kartennavigation"><button class="secondary" data-action="prev" ${session.index===0||session.correction?'disabled':''}>← Zurück</button><button class="primary" data-action="${session.index===session.ids.length-1?'home':'next'}" ${session.correction?'disabled':''}>${session.index===session.ids.length-1?'Zur Übersicht ✓':'Nächste Karte →'}</button></nav><p class="study-tip">Erst selbst übersetzen. Dann aufdecken.</p></div>`;
 }
 function testView() {
   const card=currentCard();
@@ -120,7 +120,7 @@ function showFinished(){
  <select id="finished-category" aria-label="Kategorie"><option value="">Alle Kategorien</option>${groups.map(g=>`<option value="${esc(g)}" ${finished.category===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
  </div><div id="finished-list">${finishedList()}</div></section>`;
 }
-function phasePanel(){const now=Date.now(),groups=phaseGroups(cards,progressRows,now),due=dueCards().length;return `<section class="phases"><div class="section-title"><div><span class="eyebrow">MIT ABSTAND BESSER LERNEN</span><h2>Deine sechs Lernphasen</h2></div><button class="direction" data-action="sync">↻ Abgleichen</button></div><div class="phase-grid">${groups.map(group=>`<button class="phase-tile" data-action="phase" data-phase="${group.phase}" aria-label="Phase ${group.phase}: ${group.entries.length} Karten. Nächste Karte: ${esc(nextReviewLabel(group,now))}. Liste öffnen"><span>Phase ${group.phase}</span><strong>${group.entries.length}</strong><small>Nächste Karte:<br>${esc(nextReviewLabel(group,now))}</small><span class="phase-open-hint">${group.phase===6&&group.entries.some(e=>e.progress.mastered_at)?group.entries.filter(e=>e.progress.mastered_at).length+' abgeschlossen':'Karten ansehen ↗'}</span></button>`).join('')}</div>${masteredTile()}<button class="primary full" data-action="due" ${due?'':'disabled'}>${due?`${due} fällige Karten lernen →`:'Alles wiederholt – bis zur nächsten Runde!'}</button><details><summary>Wie funktionieren die Phasen?</summary><p>Phase 1 ist dein Einlernmodus: falsch → abtippen und später in derselben Lernrunde erneut; einmal richtig → 30 Minuten Pause; danach erneut richtig → Phase 2, morgen wiederholen. Ein Fehler in Phase 1 setzt den ersten Erfolg zurück. Bei nur einer verbleibenden Karte gibt es eine kurze Minute Pause. Nach 30 Tagen in Phase 6 schließt du eine fällige Karte mit der nächsten richtigen Antwort dauerhaft ab. Du kannst sie freiwillig weiter üben. Bis dahin gilt: bei Fälligkeit richtig → nächste Phase (3: 5 Tage, 4: 10 Tage, 5: 15 Tage, 6: 30 Tage); falsch → Phase 1, nach einem Tag. In Phase 1 und 2 tippst du nach Fehlern die Lösung ab. Der Test behält genau 20 verschiedene Fragen; Fehler kannst du danach unter „Fällige Karten“ üben. Bestehende Termine bleiben beim App-Update erhalten. Aufdecken allein ändert keine Phase.</p></details></section>`;}
+function phasePanel(){const now=Date.now(),groups=phaseGroups(cards,progressRows,now),due=dueCards().length;return `<section class="phases"><div class="section-title"><div><span class="eyebrow">MIT ABSTAND BESSER LERNEN</span><h2>Deine sechs Lernphasen</h2></div><button class="direction" data-action="sync">↻ Abgleichen</button></div><div class="phase-grid">${groups.map(group=>`<button class="phase-tile" data-action="phase" data-phase="${group.phase}" aria-label="Phase ${group.phase}: ${group.entries.length} Karten. Nächste Karte: ${esc(nextReviewLabel(group,now))}. Liste öffnen"><span>Phase ${group.phase}</span><strong>${group.entries.length}</strong><small>Nächste Karte:<br>${esc(nextReviewLabel(group,now))}</small><span class="phase-open-hint">${group.phase===6&&group.entries.some(e=>e.progress.mastered_at)?group.entries.filter(e=>e.progress.mastered_at).length+' abgeschlossen':'Karten ansehen ↗'}</span></button>`).join('')}</div>${masteredTile()}<button class="primary full" data-action="due" ${due?'':'disabled'}>${due?`${due} fällige Karten lernen →`:'Alles wiederholt – bis zur nächsten Runde!'}</button><details><summary>Wie funktionieren die Phasen?</summary><p>Phase 1 ist dein Einlernmodus: falsch → abtippen und später in derselben Lernrunde erneut; einmal richtig → 30 Minuten Pause; danach erneut richtig → Phase 2, morgen wiederholen. Ein Fehler in Phase 1 setzt den ersten Erfolg zurück. Bei nur einer verbleibenden Karte gibt es eine kurze Minute Pause. Nach 30 Tagen in Phase 6 schließt du eine fällige Karte mit der nächsten richtigen Antwort dauerhaft ab. Du kannst sie freiwillig weiter üben. Bis dahin gilt: bei Fälligkeit richtig → nächste Phase (3: 5 Tage, 4: 10 Tage, 5: 15 Tage, 6: 30 Tage); falsch → genau eine Phase zurück. Bei 2 → 1 ist die nächste Wiederholung morgen. In Phase 1 und 2 tippst du nach Fehlern die Lösung ab. Der Test behält genau 20 verschiedene Fragen; Fehler kannst du danach unter „Fällige Karten“ üben. Bestehende Termine bleiben beim App-Update erhalten. Aufdecken allein ändert keine Phase.</p></details></section>`;}
 function legacyData(){const old=read(LEGACY_KEY,{});return old&&typeof old==='object'?old:{};}
 function legacyBanner(){
   const old=legacyData(),ids=Array.isArray(old.seen)?old.seen.filter(id=>byId.has(id)):[],h=Array.isArray(old.history)?old.history:[];
@@ -142,25 +142,34 @@ async function grade(correct){
   if((session.retrySteps?.[session.index]||0)>Date.now())return;
   if(session.correction&&!session.correction.passed)return;
   const phaseBefore=session.pending?.phaseBefore||session.correction?.phaseBefore||progressFor(currentCard().id).phase;
-  if(!correct&&phaseBefore<=2&&!session.correction&&!session.pending){
-    session.correction={id:currentCard().id,phaseBefore,draft:'',passed:false};
-    persist();render();return;
-  }
   const actor=user.id,active=session,afterTyping=!!session.correction;
-  if(!session.pending)session.pending={id:currentCard().id,correct,phaseBefore,eventId:crypto.randomUUID(),testId:session.testId||null};
+  if(!session.pending)session.pending={id:currentCard().id,correct,phaseBefore,expected:progressFor(currentCard().id).last_reviewed_at??null,eventId:crypto.randomUUID(),testId:session.testId||null};
   const pending=session.pending;persist();busy=true;render();inform('Bewertung wird gespeichert …');
   try{
-    const row=await reviewCard(pending.id,pending.correct,pending.eventId,pending.testId);
+    const row=session.correction?.recorded?progressFor(pending.id):
+      await reviewCard(pending.id,pending.correct,pending.eventId,pending.testId,pending.expected);
     if(user?.id!==actor||session!==active)return;
-    acceptProgress(row);session.pending=null;session.correction=null;
+    acceptProgress(row);session.pending=null;
+    if(!afterTyping&&row.outcome==='stale'){
+      session.revealed=false;reconcile();persist();refreshRequested=true;
+      inform('Diese Karte wurde bereits an anderer Stelle bewertet. Lernstand aktualisiert.');return;
+    }
+    pending.phaseBefore=row.before??pending.phaseBefore;
+    if(!pending.correct&&pending.phaseBefore<=2&&!afterTyping){
+      // Typing gates navigation, not the database write. Never grade the correction twice.
+      session.correction={id:pending.id,phaseBefore:pending.phaseBefore,draft:'',passed:false,recorded:true};
+      persist();inform('');return;
+    }
+    session.correction=null;
     if(session.mode==='test'){
       session.answers.push(pending.correct);
       if(session.answers.length===20){session.mode='result';history.unshift({...score(session.answers),date:new Date().toISOString()});}
       else{session.index++;session.revealed=false;session.draft='';}
     }else{finishLearningReview(session,pending.id,pending.correct,pending.phaseBefore);if(afterTyping&&session.index<session.ids.length-1){session.index++;session.revealed=false;}}
-    sourceStatus='✓ Lokal gespeichert';inform(row.mastered_at?'✓ Dauerhaft gelernt · Phase 6':`Auf diesem Gerät gespeichert · Phase ${row.phase}`);persist();
+    sourceStatus=row.pendingSync?'Abgleich ausstehend':'✓ Gespeichert';
+    inform(row.pendingSync?'Offline gespeichert · Abgleich ausstehend':row.mastered_at?'✓ Dauerhaft gelernt · Phase 6':'Gespeichert · Phase '+row.phase);persist();
   }catch(error){inform(friendlyError(error,'Die Bewertung wurde nicht bestätigt. Bitte erneut speichern.'),true);}
-  finally{busy=false;if(user?.id===actor){render();updateStatus();setTimeout(sync,0);}}
+  finally{busy=false;if(user?.id===actor){render();updateStatus();runDeferred();}}
 }
 function validSession(s){
   if(!s||!['learn','test','result'].includes(s.mode)||!Array.isArray(s.ids)||!s.ids.length||!s.ids.every(id=>byId.has(id))||!Number.isInteger(s.index)||s.index<0||s.index>=s.ids.length)return false;
@@ -176,6 +185,7 @@ async function useSnapshot(snapshot){
   cards=snapshot.cards;byId=new Map(cards.map(c=>[c.id,c]));
   if(session&&!session.ids.every(id=>byId.has(id)))session=null;
   progressRows=new Map(snapshot.progress.map(p=>[p.flashcard_id,p]));
+  reconcile();
   seen=new Set(snapshot.progress.filter(p=>p.first_seen_at).map(p=>p.flashcard_id));
   cloudImports=snapshot.imports;history=completedTests(snapshot.events,cloudImports);
   sourceStatus=`☁ Synchronisiert · ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`;
@@ -189,15 +199,34 @@ async function boot(){
     await useSnapshot(snapshot);
     const saved=await loadUI()||read(uiKey(),{});direction=saved?.direction==='pt-de'?'pt-de':'de-pt';previous=Array.isArray(saved?.previous)?saved.previous:[];session=validSession(saved?.session)?saved.session:null;
     legacySource=read(LEGACY_KEY+':source',null)||crypto.randomUUID();write(LEGACY_KEY+':source',legacySource);
-    render();updateStatus();sync();stories.resume();
+    reconcile(true);render();updateStatus();stories.resume();
   }catch(error){if(run!==epoch)return;inform('Die Karten konnten nicht geladen werden. Bitte prüfe die Verbindung und versuche es erneut. Dein gespeicherter Lernstand wird nicht gelöscht.',true);app.innerHTML='<div class="loading"><h1>Karten gerade nicht verfügbar.</h1><p>Der Online-Abgleich ist fehlgeschlagen. Ein fehlender Offline-Cache ist nicht unbedingt die Ursache. Bestehende Lernstände bleiben gespeichert.</p><button class="primary" data-action="retry">Erneut laden</button></div>';}
 }
-async function sync(force=false){
-  if(!user||busy||syncing||document.hidden)return;
-  syncing=true;const actor=user.id,run=epoch;
-  try{const snapshot=await synchronize(force===true);if(!snapshot||user?.id!==actor||run!==epoch||busy)return;await useSnapshot(snapshot);if(!['answer','correction-answer'].includes(document.activeElement?.id))render();updateStatus();}
-  catch{inform('Abgleich gerade nicht möglich. Lokal gespeicherte Bewertungen bleiben erhalten.',true);}
-  finally{syncing=false;}
+function reconcile(restoring=false){
+ const latest=refreshDueRound(session,id=>isDue(progressFor(id)),restoring);
+ if(session!==latest){session=latest;persist();}
+}
+function runDeferred(){
+ if(refreshRequested&&!busy&&!document.hidden)void sync(true);
+}
+function sync(force=false){
+ if(!user||document.hidden)return;
+ if(busy){refreshRequested=true;return;}
+ if(syncing){if(force===true)refreshRequested=true;return syncing;}
+ const actor=user.id,run=epoch;
+ syncing=(async()=>{
+  do{
+   refreshRequested=false;
+   const snapshot=await synchronize(force===true);
+   if(!snapshot||user?.id!==actor||run!==epoch)return;
+   if(busy){refreshRequested=true;return;}
+   await useSnapshot(snapshot);
+   if(!['answer','correction-answer'].includes(document.activeElement?.id))render();
+   updateStatus();force=true;
+  }while(refreshRequested&&!document.hidden&&!busy);
+ })().catch(()=>inform('Abgleich gerade nicht möglich. Lokal gespeicherte Bewertungen bleiben erhalten.',true))
+  .finally(()=>{syncing=false;});
+ return syncing;
 }
 app.addEventListener('change',event=>{if(finished&&event.target.id==='finished-category'){finished.category=event.target.value;showFinished();}});
 app.addEventListener('input',event=>{if(finished&&event.target.id==='finished-query'){finished.query=event.target.value;showFinished();return;}if(event.target.id==='answer'&&session?.mode==='test'){session.draft=event.target.value;persist();}if(event.target.id==='correction-answer'&&session?.correction){session.correction.draft=event.target.value;session.correction.error=false;persist();}});
@@ -233,6 +262,10 @@ async function handleAction(event){
   if(action==='retry-grade')return grade(session.pending.correct);
   if(action==='test')return startTest();
   if(action==='category'||action==='due'){
+    if(action==='due'){
+      await sync(true);
+      if(session||busy||stories.active||finished||selectedPhase!==null)return;
+    }
     const selected=action==='due'?dueCards():categoryCards(button.dataset.category);if(!selected.length)return;
     session={mode:'learn',category:action==='due'?'Fällige Karten':button.dataset.category,ids:selected.map(c=>c.id),index:0,revealed:false,reviewedSteps:[],retrySteps:{}};persist();render();window.scrollTo(0,0);return;
   }
@@ -243,7 +276,7 @@ async function handleAction(event){
   if(action==='flip'){
     if(session.mode==='test'&&session.revealed)return;
     session.revealed=!session.revealed;persist();render();
-    if(session.revealed&&!progressFor(currentCard().id).first_seen_at){const actor=user.id;busy=true;try{const row=await markSeen(currentCard().id);if(user?.id===actor)acceptProgress(row);}catch{inform('Karte angezeigt, aber „angesehen“ konnte noch nicht gespeichert werden.',true);}finally{busy=false;if(user?.id===actor)render();}}return;
+    if(session.revealed&&!progressFor(currentCard().id).first_seen_at){const actor=user.id;busy=true;try{const row=await markSeen(currentCard().id);if(user?.id===actor)acceptProgress(row);}catch{inform('Karte angezeigt, aber „angesehen“ konnte noch nicht gespeichert werden.',true);}finally{busy=false;if(user?.id===actor)render();runDeferred();}}return;
   }
   if(action==='next'||action==='prev'){stopSpeech();session.index=Math.max(0,Math.min(session.ids.length-1,session.index+(action==='next'?1:-1)));session.revealed=false;}
   if(action==='direction'){direction=direction==='de-pt'?'pt-de':'de-pt';session.revealed=false;}
@@ -252,9 +285,10 @@ async function handleAction(event){
 app.addEventListener('click',handleAction);
 document.querySelector('#account').addEventListener('click',handleAction);
 document.querySelector('#brand').addEventListener('click',event=>{event.preventDefault();if(user&&cards.length&&!busy)goHome();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
-window.addEventListener('focus',sync);
-window.addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)return sync(true);});
+window.addEventListener('trainer-review-confirmed',()=>sync(true));
+window.addEventListener('focus',()=>sync(true));
+window.addEventListener('pageshow',()=>sync(true));
 window.addEventListener('online',()=>{sync(true);stories.sync();});
 window.addEventListener('offline',updateStatus);
 window.addEventListener('trainer-sync-status',updateStatus);

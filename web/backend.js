@@ -3,7 +3,9 @@ import {SINGLE_USER} from './config.js';
 async function request(action,body){
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
   try{
-    const response=await fetch('/api/'+action,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
+    const encoded=body===undefined?undefined:JSON.stringify(body);
+    const keepalive=action==='sync'&&encoded.length<48000;
+    const response=await fetch('/api/'+action,{keepalive,method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:encoded,signal:controller.signal});
     const data=await response.json();
     if(!response.ok)throw Object.assign(new Error(data.message||'Supabase-Anfrage fehlgeschlagen'),{status:response.status,code:data.code});
     return data;

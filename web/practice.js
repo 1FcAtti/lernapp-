@@ -28,3 +28,19 @@ export function finishLearningReview(session,id,correct,phaseBefore,now=Date.now
   }
  }
 }
+
+// Reconcile a saved or already open due round with the shared Supabase snapshot.
+// Keep step indexes (including delayed phase-1 repeats) aligned with their cards.
+export function refreshDueRound(round,due,restoring=false){
+ if(round?.mode!=='learn'||round.category!=='Fällige Karten'||round.pending||round.correction)return round;
+ const reviewed=new Set(round.reviewedSteps);
+ const keep=round.ids.map((_,i)=>i).filter(i=>reviewed.has(i)?!restoring:due(round.ids[i]));
+ if(!keep.some(i=>!reviewed.has(i)))return null;
+ if(keep.length===round.ids.length)return round;
+ const same=keep.includes(round.index);
+ let index=same?keep.indexOf(round.index):keep.findIndex(i=>i>round.index&&!reviewed.has(i));
+ if(index<0)index=keep.findIndex(i=>!reviewed.has(i));
+ return {...round,ids:keep.map(i=>round.ids[i]),index,revealed:same&&round.revealed,
+  reviewedSteps:keep.flatMap((i,n)=>reviewed.has(i)?[n]:[]),
+  retrySteps:Object.fromEntries(keep.flatMap((i,n)=>round.retrySteps?.[i]===undefined?[]:[[n,round.retrySteps[i]]]))};
+}

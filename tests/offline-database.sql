@@ -14,8 +14,9 @@ begin
  changes=jsonb_build_array(jsonb_build_object('kind','review','op_id',op,'correct',true,'progress',rowdata));
  response=public.sync_offline_progress(changes);
  assert (response->0->>'accepted')::boolean;
- assert (response->0->'progress'->>'phase')::int=3;
- assert (response->0->'progress'->>'updated_at')::timestamptz=stamp,'Client review time must survive trigger';
+ assert (response->0->'progress'->>'phase')::int=1 and (response->0->'progress'->>'phase1_correct_streak')::int=1;
+ assert (response->0->'progress'->>'correct_count')::int=1,'Ignore client counters';
+ assert (response->0->'progress'->>'last_reviewed_at')::timestamptz=stamp,'Client review time must survive trigger';
  before_retry=response->0->'progress';
  response=public.sync_offline_progress(changes);
  assert response->0->'progress'=before_retry,'Retry must be an exact no-op';
@@ -25,12 +26,13 @@ begin
  response=public.sync_offline_progress(jsonb_build_array(jsonb_build_object('kind','review','op_id',older,'correct',false,'progress',rowdata)));
  assert not (response->0->>'accepted')::boolean;
  assert response->0->'progress'=before_retry;
- -- Newer review wins, with the original created_at retained.
+ -- An early correct event does not unlock phase 2 or import a spoofed phase.
  rowdata=rowdata||jsonb_build_object('phase',4,'correct_count',3,'last_reviewed_at',stamp+interval '1 minute','updated_at',stamp+interval '1 minute','next_review_at',stamp+interval '10 days');
  response=public.sync_offline_progress(jsonb_build_array(jsonb_build_object('kind','review','op_id',newer,'correct',true,'progress',rowdata)));
  assert (response->0->>'accepted')::boolean;
- assert (response->0->'progress'->>'phase')::int=4;
- assert (response->0->'progress'->>'created_at')::timestamptz=stamp;
+ assert (response->0->'progress'->>'phase')::int=1;
+ assert response->0->'progress'->>'next_review_at'=before_retry->>'next_review_at';
+ assert (response->0->'progress'->>'created_at')::timestamptz=(before_retry->>'created_at')::timestamptz;
  before_retry=response->0->'progress';
  -- A stale 'seen' action never touches review fields.
  response=public.sync_offline_progress(jsonb_build_array(jsonb_build_object('kind','seen','op_id',gen_random_uuid(),'progress',rowdata)));
@@ -41,4 +43,4 @@ begin
  assert (select md5(jsonb_agg(to_jsonb(p) order by user_id,flashcard_id)::text) from public.user_flashcard_progress p where flashcard_id not in(-9900201,-9900202))=current_setting('trainer.qa_before'),'Real progress changed';
 end $$;
 rollback;
-select 'passed: LWW, idempotency, phase 3/4, new card, seen merge, permissions; all fixtures rolled back' as offline_sync_test;
+select 'passed: event ordering, idempotency, authoritative phase, new card, seen merge, permissions; all fixtures rolled back' as offline_sync_test;

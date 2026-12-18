@@ -1,3 +1,4 @@
+import {reviewTransition} from '../web/review-rules.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {indexedDB} from 'fake-indexeddb';
@@ -54,12 +55,20 @@ test('IndexedDB: online load → offline reviews/test → reopened database → 
    syncCalls++;const changes=JSON.parse(options.body).changes,results=[];
    for(const op of changes){
     let previous=cloud.progress.find(p=>p.flashcard_id===op.progress.flashcard_id);
-    if(!processed.has(op.op_id)){
-     if(!previous||Date.parse(op.progress.updated_at)>Date.parse(previous.updated_at)){cloud.progress=cloud.progress.filter(p=>p.flashcard_id!==op.progress.flashcard_id);cloud.progress.push(op.progress);previous=op.progress;}
-     if(op.kind==='review')cloud.events.push({user_id:SINGLE_USER.id,event_id:op.op_id,flashcard_id:op.progress.flashcard_id,correct:op.correct,phase_after:op.progress.phase,reviewed_at:op.progress.updated_at,test_id:op.test_id});
-     processed.add(op.op_id);
+    const eventId=op.op_id;
+    assert.deepEqual(Object.keys(op.progress).sort(),['flashcard_id','updated_at','user_id']);
+    assert.equal(options.keepalive,true);
+    const duplicate=processed.has(eventId);
+    if(!duplicate){
+     const id=op.progress.flashcard_id,old=previous||cardProgress(id,new Map());
+     const stamp=op.clock==='server'?new Date().toISOString():op.progress.updated_at;
+     previous={...old,...op.progress,...reviewTransition(old,op.correct,stamp),last_reviewed_at:stamp,
+      correct_count:old.correct_count+Number(op.correct),incorrect_count:old.incorrect_count+Number(!op.correct)};
+     cloud.progress=cloud.progress.filter(p=>p.flashcard_id!==id);cloud.progress.push(previous);
+     if(op.kind==='review')cloud.events.push({user_id:SINGLE_USER.id,event_id:eventId,flashcard_id:id,correct:op.correct,phase_after:previous.phase,reviewed_at:stamp,test_id:op.test_id});
+     processed.add(eventId);
     }
-    results.push({op_id:op.op_id,progress:previous,accepted:true});
+    results.push({op_id:eventId,progress:previous,outcome:duplicate?'duplicate':'applied'});
    }
    if(failAfterCommit){failAfterCommit=false;throw TypeError('response lost');}
    return Response.json(results);
@@ -83,4 +92,17 @@ test('IndexedDB: online load → offline reviews/test → reopened database → 
  // A second browser starts from cloud, with the same fixed profile and progress.
  await db.updateLocal(s=>Object.assign(s,emptyState()));await api.synchronize(true);
  assert.deepEqual((await api.loadLearning()).progress,before);
+ const id=cards[25].id;
+ cloud.progress.push({...cardProgress(id,new Map()),phase:5,user_id:SINGLE_USER.id});
+ await api.loadLearning();
+ const review=await api.reviewCard(id,false,crypto.randomUUID(),null,null);
+ assert.equal(review.phase,4);assert.equal(review.outcome,'applied');
+ assert.equal(cloud.events.length,21);assert.equal((await db.readLocal()).outbox.length,0);
+ failAfterCommit=true;
+ const retry=await api.reviewCard(id,false,crypto.randomUUID(),null,review.last_reviewed_at);
+ assert.equal(retry.phase,3);assert.equal(retry.pendingSync,true);
+ assert.equal((await db.readLocal()).outbox.length,1);
+ await api.synchronize(true);
+ assert.equal(cloud.events.length,22);assert.equal(cloud.progress.at(-1).phase,3);
+ assert.equal((await db.readLocal()).outbox.length,0);
 });
