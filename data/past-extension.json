@@ -1,0 +1,1484 @@
+[
+  {
+    "german": "geben / existieren",
+    "portuguese": "eu houve · você houve · nós houvemos · eles houveram",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Houve um problema ontem.",
+    "example_de": "Gestern gab es ein Problem.",
+    "note": "Im Alltag ist haver in der Bedeutung „es gab“ meist unpersönlich: houve. Die vollständige Personenkonjugation ist eher Zusatzwissen.",
+    "verb_infinitives": [
+      "haver"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · perfeito · haver",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "perfeito",
+      "infinitive": "haver",
+      "past": [
+        [
+          "eu",
+          "houve"
+        ],
+        [
+          "você",
+          "houve"
+        ],
+        [
+          "nós",
+          "houvemos"
+        ],
+        [
+          "eles",
+          "houveram"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "hei"
+        ],
+        [
+          "você",
+          "há"
+        ],
+        [
+          "nós",
+          "havemos"
+        ],
+        [
+          "eles",
+          "hão"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "hei"
+        ],
+        [
+          "você",
+          "há"
+        ],
+        [
+          "ele / ela",
+          "há"
+        ],
+        [
+          "nós",
+          "havemos"
+        ],
+        [
+          "vocês",
+          "hão"
+        ],
+        [
+          "eles / elas",
+          "hão"
+        ]
+      ],
+      "practice_answer": "eu houve · você houve · nós houvemos · eles houveram",
+      "answers": [],
+      "a_gente": "a gente houve"
+    }
+  },
+  {
+    "german": "legen / stellen",
+    "portuguese": "eu pus · você pôs · nós pusemos · eles puseram",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Eu pus o celular na mesa.",
+    "example_de": "Ich habe das Handy auf den Tisch gelegt.",
+    "note": "pôr ist unregelmäßig; você pôs hat einen Zirkumflex.",
+    "verb_infinitives": [
+      "pôr"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · perfeito · pôr",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "perfeito",
+      "infinitive": "pôr",
+      "past": [
+        [
+          "eu",
+          "pus"
+        ],
+        [
+          "você",
+          "pôs"
+        ],
+        [
+          "nós",
+          "pusemos"
+        ],
+        [
+          "eles",
+          "puseram"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "ponho"
+        ],
+        [
+          "você",
+          "põe"
+        ],
+        [
+          "nós",
+          "pomos"
+        ],
+        [
+          "eles",
+          "põem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "ponho"
+        ],
+        [
+          "você",
+          "põe"
+        ],
+        [
+          "ele / ela",
+          "põe"
+        ],
+        [
+          "nós",
+          "pomos"
+        ],
+        [
+          "vocês",
+          "põem"
+        ],
+        [
+          "eles / elas",
+          "põem"
+        ]
+      ],
+      "practice_answer": "eu pus · você pôs · nós pusemos · eles puseram",
+      "answers": [],
+      "a_gente": "a gente pôs"
+    }
+  },
+  {
+    "german": "wissen / erfahren",
+    "portuguese": "eu soube · você soube · nós soubemos · eles souberam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Eu soube disso ontem.",
+    "example_de": "Ich habe das gestern erfahren.",
+    "note": "Im Pretérito Perfeito bedeutet saber oft „erfahren / herausfinden“.",
+    "verb_infinitives": [
+      "saber"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · perfeito · saber",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "perfeito",
+      "infinitive": "saber",
+      "past": [
+        [
+          "eu",
+          "soube"
+        ],
+        [
+          "você",
+          "soube"
+        ],
+        [
+          "nós",
+          "soubemos"
+        ],
+        [
+          "eles",
+          "souberam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "sei"
+        ],
+        [
+          "você",
+          "sabe"
+        ],
+        [
+          "nós",
+          "sabemos"
+        ],
+        [
+          "eles",
+          "sabem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "sei"
+        ],
+        [
+          "você",
+          "sabe"
+        ],
+        [
+          "ele / ela",
+          "sabe"
+        ],
+        [
+          "nós",
+          "sabemos"
+        ],
+        [
+          "vocês",
+          "sabem"
+        ],
+        [
+          "eles / elas",
+          "sabem"
+        ]
+      ],
+      "practice_answer": "eu soube · você soube · nós soubemos · eles souberam",
+      "answers": [],
+      "a_gente": "a gente soube"
+    }
+  },
+  {
+    "german": "bringen / mitbringen",
+    "portuguese": "eu trouxe · você trouxe · nós trouxemos · eles trouxeram",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Você trouxe o carregador?",
+    "example_de": "Hast du das Ladegerät mitgebracht?",
+    "note": "unregelmäßig: trouxe / trouxemos / trouxeram.",
+    "verb_infinitives": [
+      "trazer"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · perfeito · trazer",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "perfeito",
+      "infinitive": "trazer",
+      "past": [
+        [
+          "eu",
+          "trouxe"
+        ],
+        [
+          "você",
+          "trouxe"
+        ],
+        [
+          "nós",
+          "trouxemos"
+        ],
+        [
+          "eles",
+          "trouxeram"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "trago"
+        ],
+        [
+          "você",
+          "traz"
+        ],
+        [
+          "nós",
+          "trazemos"
+        ],
+        [
+          "eles",
+          "trazem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "trago"
+        ],
+        [
+          "você",
+          "traz"
+        ],
+        [
+          "ele / ela",
+          "traz"
+        ],
+        [
+          "nós",
+          "trazemos"
+        ],
+        [
+          "vocês",
+          "trazem"
+        ],
+        [
+          "eles / elas",
+          "trazem"
+        ]
+      ],
+      "practice_answer": "eu trouxe · você trouxe · nós trouxemos · eles trouxeram",
+      "answers": [],
+      "a_gente": "a gente trouxe"
+    }
+  },
+  {
+    "german": "kommen",
+    "portuguese": "eu vim · você veio · nós viemos · eles vieram",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Eles vieram aqui ontem.",
+    "example_de": "Sie sind gestern hierher gekommen.",
+    "note": "Nicht mit ver verwechseln: eu vi = ich sah; eu vim = ich kam.",
+    "verb_infinitives": [
+      "vir"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · perfeito · vir",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "perfeito",
+      "infinitive": "vir",
+      "past": [
+        [
+          "eu",
+          "vim"
+        ],
+        [
+          "você",
+          "veio"
+        ],
+        [
+          "nós",
+          "viemos"
+        ],
+        [
+          "eles",
+          "vieram"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "venho"
+        ],
+        [
+          "você",
+          "vem"
+        ],
+        [
+          "nós",
+          "vimos"
+        ],
+        [
+          "eles",
+          "vêm"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "venho"
+        ],
+        [
+          "você",
+          "vem"
+        ],
+        [
+          "ele / ela",
+          "vem"
+        ],
+        [
+          "nós",
+          "vimos"
+        ],
+        [
+          "vocês",
+          "vêm"
+        ],
+        [
+          "eles / elas",
+          "vêm"
+        ]
+      ],
+      "practice_answer": "eu vim · você veio · nós viemos · eles vieram",
+      "answers": [],
+      "a_gente": "a gente veio"
+    }
+  },
+  {
+    "german": "sein – Identität",
+    "portuguese": "eu era · você era · nós éramos · eles eram",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Quando eu era criança, eu era muito quieto.",
+    "example_de": "Als ich ein Kind war, war ich sehr ruhig.",
+    "note": "ser ist im Imperfeito unregelmäßig: era / éramos / eram.",
+    "verb_infinitives": [
+      "ser"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · ser",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "ser",
+      "past": [
+        [
+          "eu",
+          "era"
+        ],
+        [
+          "você",
+          "era"
+        ],
+        [
+          "nós",
+          "éramos"
+        ],
+        [
+          "eles",
+          "eram"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "sou"
+        ],
+        [
+          "você",
+          "é"
+        ],
+        [
+          "nós",
+          "somos"
+        ],
+        [
+          "eles",
+          "são"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "sou"
+        ],
+        [
+          "você",
+          "é"
+        ],
+        [
+          "ele / ela",
+          "é"
+        ],
+        [
+          "nós",
+          "somos"
+        ],
+        [
+          "vocês",
+          "são"
+        ],
+        [
+          "eles / elas",
+          "são"
+        ]
+      ],
+      "practice_answer": "eu era · você era · nós éramos · eles eram",
+      "answers": [],
+      "a_gente": "a gente era"
+    }
+  },
+  {
+    "german": "haben",
+    "portuguese": "eu tinha · você tinha · nós tínhamos · eles tinham",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Quando eu era criança, eu tinha mais tempo livre.",
+    "example_de": "Als ich ein Kind war, hatte ich mehr Freizeit.",
+    "note": "ter → tinha; nós tínhamos mit Akzent.",
+    "verb_infinitives": [
+      "ter"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · ter",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "ter",
+      "past": [
+        [
+          "eu",
+          "tinha"
+        ],
+        [
+          "você",
+          "tinha"
+        ],
+        [
+          "nós",
+          "tínhamos"
+        ],
+        [
+          "eles",
+          "tinham"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "tenho"
+        ],
+        [
+          "você",
+          "tem"
+        ],
+        [
+          "nós",
+          "temos"
+        ],
+        [
+          "eles",
+          "têm"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "tenho"
+        ],
+        [
+          "você",
+          "tem"
+        ],
+        [
+          "ele / ela",
+          "tem"
+        ],
+        [
+          "nós",
+          "temos"
+        ],
+        [
+          "vocês",
+          "têm"
+        ],
+        [
+          "eles / elas",
+          "têm"
+        ]
+      ],
+      "practice_answer": "eu tinha · você tinha · nós tínhamos · eles tinham",
+      "answers": [],
+      "a_gente": "a gente tinha"
+    }
+  },
+  {
+    "german": "kommen",
+    "portuguese": "eu vinha · você vinha · nós vínhamos · eles vinham",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Nas férias, nós vínhamos aqui todos os anos.",
+    "example_de": "In den Ferien kamen wir jedes Jahr hierher.",
+    "note": "vir → vinha; nós vínhamos mit Akzent.",
+    "verb_infinitives": [
+      "vir"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · vir",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "vir",
+      "past": [
+        [
+          "eu",
+          "vinha"
+        ],
+        [
+          "você",
+          "vinha"
+        ],
+        [
+          "nós",
+          "vínhamos"
+        ],
+        [
+          "eles",
+          "vinham"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "venho"
+        ],
+        [
+          "você",
+          "vem"
+        ],
+        [
+          "nós",
+          "vimos"
+        ],
+        [
+          "eles",
+          "vêm"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "venho"
+        ],
+        [
+          "você",
+          "vem"
+        ],
+        [
+          "ele / ela",
+          "vem"
+        ],
+        [
+          "nós",
+          "vimos"
+        ],
+        [
+          "vocês",
+          "vêm"
+        ],
+        [
+          "eles / elas",
+          "vêm"
+        ]
+      ],
+      "practice_answer": "eu vinha · você vinha · nós vínhamos · eles vinham",
+      "answers": [],
+      "a_gente": "a gente vinha"
+    }
+  },
+  {
+    "german": "legen / stellen",
+    "portuguese": "eu punha · você punha · nós púnhamos · eles punham",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Minha mãe punha a comida na mesa.",
+    "example_de": "Meine Mutter stellte das Essen auf den Tisch.",
+    "note": "pôr → punha; nós púnhamos mit Akzent.",
+    "verb_infinitives": [
+      "pôr"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · pôr",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "pôr",
+      "past": [
+        [
+          "eu",
+          "punha"
+        ],
+        [
+          "você",
+          "punha"
+        ],
+        [
+          "nós",
+          "púnhamos"
+        ],
+        [
+          "eles",
+          "punham"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "ponho"
+        ],
+        [
+          "você",
+          "põe"
+        ],
+        [
+          "nós",
+          "pomos"
+        ],
+        [
+          "eles",
+          "põem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "ponho"
+        ],
+        [
+          "você",
+          "põe"
+        ],
+        [
+          "ele / ela",
+          "põe"
+        ],
+        [
+          "nós",
+          "pomos"
+        ],
+        [
+          "vocês",
+          "põem"
+        ],
+        [
+          "eles / elas",
+          "põem"
+        ]
+      ],
+      "practice_answer": "eu punha · você punha · nós púnhamos · eles punham",
+      "answers": [],
+      "a_gente": "a gente punha"
+    }
+  },
+  {
+    "german": "wohnen",
+    "portuguese": "eu morava · você morava · nós morávamos · eles moravam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Quando eu era criança, eu morava perto da escola.",
+    "example_de": "Als ich ein Kind war, wohnte ich in der Nähe der Schule.",
+    "note": "",
+    "verb_infinitives": [
+      "morar"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · morar",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "morar",
+      "past": [
+        [
+          "eu",
+          "morava"
+        ],
+        [
+          "você",
+          "morava"
+        ],
+        [
+          "nós",
+          "morávamos"
+        ],
+        [
+          "eles",
+          "moravam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "moro"
+        ],
+        [
+          "você",
+          "mora"
+        ],
+        [
+          "nós",
+          "moramos"
+        ],
+        [
+          "eles",
+          "moram"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "moro"
+        ],
+        [
+          "você",
+          "mora"
+        ],
+        [
+          "ele / ela",
+          "mora"
+        ],
+        [
+          "nós",
+          "moramos"
+        ],
+        [
+          "vocês",
+          "moram"
+        ],
+        [
+          "eles / elas",
+          "moram"
+        ]
+      ],
+      "practice_answer": "eu morava · você morava · nós morávamos · eles moravam",
+      "answers": [],
+      "a_gente": "a gente morava"
+    }
+  },
+  {
+    "german": "arbeiten",
+    "portuguese": "eu trabalhava · você trabalhava · nós trabalhávamos · eles trabalhavam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Antes, eu trabalhava todos os dias.",
+    "example_de": "Früher arbeitete ich jeden Tag.",
+    "note": "",
+    "verb_infinitives": [
+      "trabalhar"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · trabalhar",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "trabalhar",
+      "past": [
+        [
+          "eu",
+          "trabalhava"
+        ],
+        [
+          "você",
+          "trabalhava"
+        ],
+        [
+          "nós",
+          "trabalhávamos"
+        ],
+        [
+          "eles",
+          "trabalhavam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "trabalho"
+        ],
+        [
+          "você",
+          "trabalha"
+        ],
+        [
+          "nós",
+          "trabalhamos"
+        ],
+        [
+          "eles",
+          "trabalham"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "trabalho"
+        ],
+        [
+          "você",
+          "trabalha"
+        ],
+        [
+          "ele / ela",
+          "trabalha"
+        ],
+        [
+          "nós",
+          "trabalhamos"
+        ],
+        [
+          "vocês",
+          "trabalham"
+        ],
+        [
+          "eles / elas",
+          "trabalham"
+        ]
+      ],
+      "practice_answer": "eu trabalhava · você trabalhava · nós trabalhávamos · eles trabalhavam",
+      "answers": [],
+      "a_gente": "a gente trabalhava"
+    }
+  },
+  {
+    "german": "sprechen",
+    "portuguese": "eu falava · você falava · nós falávamos · eles falavam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Quando eu era pequeno, eu falava muito com meu irmão.",
+    "example_de": "Als ich klein war, sprach ich viel mit meinem Bruder.",
+    "note": "",
+    "verb_infinitives": [
+      "falar"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · falar",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "falar",
+      "past": [
+        [
+          "eu",
+          "falava"
+        ],
+        [
+          "você",
+          "falava"
+        ],
+        [
+          "nós",
+          "falávamos"
+        ],
+        [
+          "eles",
+          "falavam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "falo"
+        ],
+        [
+          "você",
+          "fala"
+        ],
+        [
+          "nós",
+          "falamos"
+        ],
+        [
+          "eles",
+          "falam"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "falo"
+        ],
+        [
+          "você",
+          "fala"
+        ],
+        [
+          "ele / ela",
+          "fala"
+        ],
+        [
+          "nós",
+          "falamos"
+        ],
+        [
+          "vocês",
+          "falam"
+        ],
+        [
+          "eles / elas",
+          "falam"
+        ]
+      ],
+      "practice_answer": "eu falava · você falava · nós falávamos · eles falavam",
+      "answers": [],
+      "a_gente": "a gente falava"
+    }
+  },
+  {
+    "german": "mögen",
+    "portuguese": "eu gostava · você gostava · nós gostávamos · eles gostavam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Quando você era criança, de que comida você gostava?",
+    "example_de": "Als du ein Kind warst, welches Essen mochtest du?",
+    "note": "",
+    "verb_infinitives": [
+      "gostar"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · gostar de",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "gostar de",
+      "past": [
+        [
+          "eu",
+          "gostava"
+        ],
+        [
+          "você",
+          "gostava"
+        ],
+        [
+          "nós",
+          "gostávamos"
+        ],
+        [
+          "eles",
+          "gostavam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "gosto"
+        ],
+        [
+          "você",
+          "gosta"
+        ],
+        [
+          "nós",
+          "gostamos"
+        ],
+        [
+          "eles",
+          "gostam"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "gosto"
+        ],
+        [
+          "você",
+          "gosta"
+        ],
+        [
+          "ele / ela",
+          "gosta"
+        ],
+        [
+          "nós",
+          "gostamos"
+        ],
+        [
+          "vocês",
+          "gostam"
+        ],
+        [
+          "eles / elas",
+          "gostam"
+        ]
+      ],
+      "practice_answer": "eu gostava · você gostava · nós gostávamos · eles gostavam",
+      "answers": [],
+      "a_gente": "a gente gostava"
+    }
+  },
+  {
+    "german": "essen",
+    "portuguese": "eu comia · você comia · nós comíamos · eles comiam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Nos fins de semana, nós comíamos juntos.",
+    "example_de": "Am Wochenende aßen wir zusammen.",
+    "note": "",
+    "verb_infinitives": [
+      "comer"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · comer",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "comer",
+      "past": [
+        [
+          "eu",
+          "comia"
+        ],
+        [
+          "você",
+          "comia"
+        ],
+        [
+          "nós",
+          "comíamos"
+        ],
+        [
+          "eles",
+          "comiam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "como"
+        ],
+        [
+          "você",
+          "come"
+        ],
+        [
+          "nós",
+          "comemos"
+        ],
+        [
+          "eles",
+          "comem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "como"
+        ],
+        [
+          "você",
+          "come"
+        ],
+        [
+          "ele / ela",
+          "come"
+        ],
+        [
+          "nós",
+          "comemos"
+        ],
+        [
+          "vocês",
+          "comem"
+        ],
+        [
+          "eles / elas",
+          "comem"
+        ]
+      ],
+      "practice_answer": "eu comia · você comia · nós comíamos · eles comiam",
+      "answers": [],
+      "a_gente": "a gente comia"
+    }
+  },
+  {
+    "german": "trinken",
+    "portuguese": "eu bebia · você bebia · nós bebíamos · eles bebiam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Naquela época, eu bebia café toda manhã.",
+    "example_de": "Damals trank ich jeden Morgen Kaffee.",
+    "note": "",
+    "verb_infinitives": [
+      "beber"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · beber",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "beber",
+      "past": [
+        [
+          "eu",
+          "bebia"
+        ],
+        [
+          "você",
+          "bebia"
+        ],
+        [
+          "nós",
+          "bebíamos"
+        ],
+        [
+          "eles",
+          "bebiam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "bebo"
+        ],
+        [
+          "você",
+          "bebe"
+        ],
+        [
+          "nós",
+          "bebemos"
+        ],
+        [
+          "eles",
+          "bebem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "bebo"
+        ],
+        [
+          "você",
+          "bebe"
+        ],
+        [
+          "ele / ela",
+          "bebe"
+        ],
+        [
+          "nós",
+          "bebemos"
+        ],
+        [
+          "vocês",
+          "bebem"
+        ],
+        [
+          "eles / elas",
+          "bebem"
+        ]
+      ],
+      "practice_answer": "eu bebia · você bebia · nós bebíamos · eles bebiam",
+      "answers": [],
+      "a_gente": "a gente bebia"
+    }
+  },
+  {
+    "german": "schlafen",
+    "portuguese": "eu dormia · você dormia · nós dormíamos · eles dormiam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Nas férias, eu dormia até tarde.",
+    "example_de": "In den Ferien schlief ich lange.",
+    "note": "",
+    "verb_infinitives": [
+      "dormir"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · dormir",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "dormir",
+      "past": [
+        [
+          "eu",
+          "dormia"
+        ],
+        [
+          "você",
+          "dormia"
+        ],
+        [
+          "nós",
+          "dormíamos"
+        ],
+        [
+          "eles",
+          "dormiam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "durmo"
+        ],
+        [
+          "você",
+          "dorme"
+        ],
+        [
+          "nós",
+          "dormimos"
+        ],
+        [
+          "eles",
+          "dormem"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "durmo"
+        ],
+        [
+          "você",
+          "dorme"
+        ],
+        [
+          "ele / ela",
+          "dorme"
+        ],
+        [
+          "nós",
+          "dormimos"
+        ],
+        [
+          "vocês",
+          "dormem"
+        ],
+        [
+          "eles / elas",
+          "dormem"
+        ]
+      ],
+      "practice_answer": "eu dormia · você dormia · nós dormíamos · eles dormiam",
+      "answers": [],
+      "a_gente": "a gente dormia"
+    }
+  },
+  {
+    "german": "verbringen / vorbeigehen",
+    "portuguese": "eu passava · você passava · nós passávamos · eles passavam",
+    "category": "Grammatik-Anwendung",
+    "example_pt": "Onde você passava as férias quando era criança?",
+    "example_de": "Wo hast du die Ferien verbracht, als du ein Kind warst?",
+    "note": "",
+    "verb_infinitives": [
+      "passar"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · imperfeito · passar",
+    "learning_content": {
+      "kind": "past-verb",
+      "tense": "imperfeito",
+      "infinitive": "passar",
+      "past": [
+        [
+          "eu",
+          "passava"
+        ],
+        [
+          "você",
+          "passava"
+        ],
+        [
+          "nós",
+          "passávamos"
+        ],
+        [
+          "eles",
+          "passavam"
+        ]
+      ],
+      "present": [
+        [
+          "eu",
+          "passo"
+        ],
+        [
+          "você",
+          "passa"
+        ],
+        [
+          "nós",
+          "passamos"
+        ],
+        [
+          "eles",
+          "passam"
+        ]
+      ],
+      "present_full": [
+        [
+          "eu",
+          "passo"
+        ],
+        [
+          "você",
+          "passa"
+        ],
+        [
+          "ele / ela",
+          "passa"
+        ],
+        [
+          "nós",
+          "passamos"
+        ],
+        [
+          "vocês",
+          "passam"
+        ],
+        [
+          "eles / elas",
+          "passam"
+        ]
+      ],
+      "practice_answer": "eu passava · você passava · nós passávamos · eles passavam",
+      "answers": [],
+      "a_gente": "a gente passava"
+    }
+  },
+  {
+    "german": "Imperfeito · regelmäßige Verben",
+    "portuguese": "-AR · -ER · -IR",
+    "category": "Grammatik-Übersicht",
+    "example_de": "Früher ging ich viel zu Fuß.",
+    "example_pt": "Antes, eu andava muito a pé.",
+    "note": "Gewohnheiten, Beschreibungen und länger andauernde Situationen in der Vergangenheit.",
+    "verb_infinitives": [
+      "andar",
+      "beber",
+      "abrir"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · Imperfeito-Regel",
+    "learning_content": {
+      "kind": "overview",
+      "rule": "-AR: -ava · -ávamos · -avam. -ER/-IR: -ia · -íamos · -iam.",
+      "table": {
+        "headers": [
+          "Typ / Beispiel",
+          "eu",
+          "você",
+          "nós",
+          "eles"
+        ],
+        "rows": [
+          [
+            "-AR · andar",
+            "andava",
+            "andava",
+            "andávamos",
+            "andavam"
+          ],
+          [
+            "-ER · beber",
+            "bebia",
+            "bebia",
+            "bebíamos",
+            "bebiam"
+          ],
+          [
+            "-IR · abrir",
+            "abria",
+            "abria",
+            "abríamos",
+            "abriam"
+          ]
+        ]
+      },
+      "practice_answer": "ava ávamos avam · ia íamos iam"
+    }
+  },
+  {
+    "german": "Perfeito oder Imperfeito?",
+    "portuguese": "Ereignis oder Hintergrund?",
+    "category": "Grammatik-Übersicht",
+    "example_de": "Gestern ging ich an den Strand. Als Kind ging ich jedes Wochenende an den Strand.",
+    "example_pt": "Ontem eu fui à praia. Quando eu era criança, eu ia à praia todo fim de semana.",
+    "note": "",
+    "verb_infinitives": [
+      "ir",
+      "ser"
+    ],
+    "source_note": "Portugiesisch_Vergangenheit_Neu.docx · Zeitenvergleich",
+    "learning_content": {
+      "kind": "overview",
+      "rule": "Perfeito: abgeschlossenes Ereignis. Imperfeito: Hintergrund, Gewohnheit oder Beschreibung.",
+      "table": {
+        "headers": [
+          "",
+          "Perfeito",
+          "Imperfeito"
+        ],
+        "rows": [
+          [
+            "Idee",
+            "abgeschlossenes Ereignis",
+            "Hintergrund / Gewohnheit / Beschreibung"
+          ],
+          [
+            "Typisch",
+            "ontem, uma vez, de repente",
+            "quando eu era criança, sempre, todo fim de semana"
+          ]
+        ]
+      },
+      "practice_answer": "perfeito evento · imperfeito hábito"
+    }
+  }
+]

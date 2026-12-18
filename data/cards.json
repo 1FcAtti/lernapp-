@@ -1,0 +1,2294 @@
+[
+  {
+    "id": 1,
+    "german": "gehen / fahren",
+    "portuguese": "ir",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich gehe morgen an den Strand.",
+    "example_pt": "Eu vou pra praia amanhã.",
+    "source_note": "eu vou · você vai · nós vamos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "vou"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "vai"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "vai"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "vamos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "vão"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "vão"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "vais"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "german": "kommen",
+    "portuguese": "vir",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Du kommst heute zu mir.",
+    "example_pt": "Você vem até mim hoje.",
+    "source_note": "eu venho · você vem · nós vimos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "venho"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "vem"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "vem"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "vimos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "vêm"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "vêm"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "vens"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "german": "sehen",
+    "portuguese": "ver",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich sehe dich.",
+    "example_pt": "Eu te vejo.",
+    "source_note": "eu vejo · você vê · nós vemos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "vejo"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "vê"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "vê"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "vemos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "veem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "veem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "vês"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "german": "sein (Identität)",
+    "portuguese": "ser",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Wir sind Freunde.",
+    "example_pt": "Nós somos amigos.",
+    "source_note": "eu sou · você é · nós somos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "sou"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "é"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "é"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "somos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "são"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "são"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "és"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "german": "sein / sich befinden",
+    "portuguese": "estar",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich bin zu Hause.",
+    "example_pt": "Eu tô em casa.",
+    "source_note": "eu estou/tô · você está/tá · nós estamos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form. Umgangssprachlich: estou → tô; está → tá.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "estou"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "está"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "está"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "estamos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "estão"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "estão"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "estás"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "german": "haben",
+    "portuguese": "ter",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Wir haben heute Zeit.",
+    "example_pt": "Nós temos tempo hoje.",
+    "source_note": "eu tenho · você tem · nós temos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "tenho"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "tem"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "tem"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "temos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "têm"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "têm"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "tens"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "german": "machen / tun",
+    "portuguese": "fazer",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Was machst du heute?",
+    "example_pt": "O que você faz hoje?",
+    "source_note": "eu faço · você faz · nós fazemos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "faço"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "faz"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "faz"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "fazemos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "fazem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "fazem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "fazes"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "german": "wollen",
+    "portuguese": "querer",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich will etwas essen.",
+    "example_pt": "Eu quero comer alguma coisa.",
+    "source_note": "eu quero · você quer · nós queremos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "quero"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "quer"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "quer"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "queremos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "querem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "querem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "queres"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "german": "können",
+    "portuguese": "poder",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Du kannst noch bleiben.",
+    "example_pt": "Você ainda pode ficar.",
+    "source_note": "eu posso · você pode · nós podemos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "posso"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "pode"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "pode"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "podemos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "podem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "podem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "podes"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "german": "wissen",
+    "portuguese": "saber",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich weiß, was du willst.",
+    "example_pt": "Eu sei o que você quer.",
+    "source_note": "eu sei · você sabe · nós sabemos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "sei"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "sabe"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "sabe"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "sabemos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "sabem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "sabem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "sabes"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "german": "geben",
+    "portuguese": "dar",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Du gibst mir Wasser.",
+    "example_pt": "Você me dá água.",
+    "source_note": "eu dou · você dá · nós damos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "dou"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "dá"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "dá"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "damos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "dão"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "dão"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "dás"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "german": "schlafen",
+    "portuguese": "dormir",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Am Wochenende schlafe ich länger.",
+    "example_pt": "No fim de semana eu durmo mais.",
+    "source_note": "eu durmo · você dorme · nós dormimos",
+    "source_page": 3,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "durmo"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "dorme"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "dorme"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "dormimos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "dormem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "dormem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "dormes"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "german": "sprechen / reden",
+    "portuguese": "falar",
+    "category": "Verben",
+    "example_de": "Ich spreche mit dir.",
+    "example_pt": "Eu falo com você.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 14,
+    "german": "mögen",
+    "portuguese": "gostar de",
+    "category": "Verben",
+    "example_de": "Ich mag Kaffee.",
+    "example_pt": "Eu gosto de café.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 15,
+    "german": "essen",
+    "portuguese": "comer",
+    "category": "Verben",
+    "example_de": "Du isst etwas.",
+    "example_pt": "Você come alguma coisa.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 16,
+    "german": "trinken",
+    "portuguese": "beber",
+    "category": "Verben",
+    "example_de": "Wir trinken Wasser.",
+    "example_pt": "Nós bebemos água.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 17,
+    "german": "bleiben",
+    "portuguese": "ficar",
+    "category": "Verben",
+    "example_de": "Ich bleibe heute zu Hause.",
+    "example_pt": "Eu fico em casa hoje.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 18,
+    "german": "nehmen / holen",
+    "portuguese": "pegar",
+    "category": "Verben",
+    "example_de": "Du kannst mein Handy nehmen.",
+    "example_pt": "Você pode pegar meu celular.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 19,
+    "german": "denken / finden",
+    "portuguese": "achar",
+    "category": "Verben",
+    "example_de": "Ich denke, dass du heute kommst.",
+    "example_pt": "Eu acho que você vem hoje.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 20,
+    "german": "brauchen",
+    "portuguese": "precisar de",
+    "category": "Verben",
+    "example_de": "Ich brauche dein Handy.",
+    "example_pt": "Eu preciso do seu celular.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 21,
+    "german": "lassen",
+    "portuguese": "deixar",
+    "category": "Verben",
+    "example_de": "Ich lasse dich schlafen.",
+    "example_pt": "Eu te deixo dormir.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 22,
+    "german": "arbeiten",
+    "portuguese": "trabalhar",
+    "category": "Verben",
+    "example_de": "Du arbeitest morgen früh.",
+    "example_pt": "Você trabalha amanhã cedo.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 23,
+    "german": "wohnen",
+    "portuguese": "morar",
+    "category": "Verben",
+    "example_de": "Ich weiß, wo du wohnst.",
+    "example_pt": "Eu sei onde você mora.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 24,
+    "german": "schwimmen",
+    "portuguese": "nadar",
+    "category": "Verben",
+    "example_de": "Wir schwimmen am Strand.",
+    "example_pt": "Nós nadamos na praia.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 25,
+    "german": "kaufen",
+    "portuguese": "comprar",
+    "category": "Verben",
+    "example_de": "Ich muss Wasser kaufen.",
+    "example_pt": "Eu tenho que comprar água.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 26,
+    "german": "anrufen",
+    "portuguese": "ligar",
+    "category": "Verben",
+    "example_de": "Du kannst mich anrufen.",
+    "example_pt": "Você pode me ligar.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 27,
+    "german": "zurückkommen",
+    "portuguese": "voltar",
+    "category": "Verben",
+    "example_de": "Ich komme von der Arbeit zurück.",
+    "example_pt": "Eu volto do trabalho.",
+    "source_note": "",
+    "source_page": 3,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 28,
+    "german": "warten",
+    "portuguese": "esperar",
+    "category": "Verben",
+    "example_de": "Ich warte auf dich.",
+    "example_pt": "Eu espero por você.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 29,
+    "german": "schicken",
+    "portuguese": "mandar",
+    "category": "Verben",
+    "example_de": "Schick mir eine Nachricht.",
+    "example_pt": "Me manda uma mensagem.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 30,
+    "german": "beenden / fertig werden",
+    "portuguese": "terminar",
+    "category": "Verben",
+    "example_de": "Du beendest die Arbeit.",
+    "example_pt": "Você termina o trabalho.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 31,
+    "german": "ausgehen / rausgehen",
+    "portuguese": "sair",
+    "category": "Unregelmäßige Verben",
+    "example_de": "Ich will heute ausgehen.",
+    "example_pt": "Eu quero sair hoje.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "Präsens (Brasilien): você = du; a gente = wir, mit der Form von ele/ela. In Rio hört man auch tu mit der você-Form.",
+    "conjugation": [
+      {
+        "pronoun": "eu",
+        "german": "ich",
+        "form": "saio"
+      },
+      {
+        "pronoun": "você",
+        "german": "du",
+        "form": "sai"
+      },
+      {
+        "pronoun": "ele / ela",
+        "german": "er / sie",
+        "form": "sai"
+      },
+      {
+        "pronoun": "nós",
+        "german": "wir",
+        "form": "saímos"
+      },
+      {
+        "pronoun": "vocês",
+        "german": "ihr",
+        "form": "saem"
+      },
+      {
+        "pronoun": "eles / elas",
+        "german": "sie",
+        "form": "saem"
+      },
+      {
+        "pronoun": "tu",
+        "german": "du (Standardform)",
+        "form": "sais"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "german": "aufstehen / aufwachen",
+    "portuguese": "acordar",
+    "category": "Verben",
+    "example_de": "Ich stehe morgen früh auf.",
+    "example_pt": "Eu acordo amanhã cedo.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "Genauer: acordar = aufwachen; levantar(-se) = aufstehen. Wortlaut und Beispiel der Quelle wurden beibehalten.",
+    "conjugation": []
+  },
+  {
+    "id": 33,
+    "german": "versuchen",
+    "portuguese": "tentar",
+    "category": "Verben",
+    "example_de": "Ich versuche früh zu schlafen.",
+    "example_pt": "Eu tento ir dormir cedo.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 34,
+    "german": "treffen / finden",
+    "portuguese": "encontrar",
+    "category": "Verben",
+    "example_de": "Ich treffe meine Freunde.",
+    "example_pt": "Eu encontro meus amigos.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 35,
+    "german": "anschauen",
+    "portuguese": "assistir",
+    "category": "Verben",
+    "example_de": "Wir schauen einen Film.",
+    "example_pt": "Nós assistimos a um filme.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 36,
+    "german": "zuhören",
+    "portuguese": "escutar",
+    "category": "Verben",
+    "example_de": "Du willst nicht zuhören.",
+    "example_pt": "Você não quer escutar.",
+    "source_note": "",
+    "source_page": 4,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 37,
+    "german": "Haus / Zuhause",
+    "portuguese": "casa",
+    "category": "Nomen",
+    "example_de": "Ich bleibe heute zu Hause.",
+    "example_pt": "Eu fico em casa hoje.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 38,
+    "german": "Strand",
+    "portuguese": "praia",
+    "category": "Nomen",
+    "example_de": "Wir gehen morgen an den Strand.",
+    "example_pt": "Nós vamos pra praia amanhã.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 39,
+    "german": "Arbeit",
+    "portuguese": "trabalho",
+    "category": "Nomen",
+    "example_de": "Ich bin noch bei der Arbeit.",
+    "example_pt": "Eu ainda tô no trabalho.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 40,
+    "german": "Kaffee",
+    "portuguese": "café",
+    "category": "Nomen",
+    "example_de": "Ich trinke morgens Kaffee.",
+    "example_pt": "Eu bebo café de manhã.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 41,
+    "german": "Bier",
+    "portuguese": "cerveja",
+    "category": "Nomen",
+    "example_de": "Manchmal trinken wir ein Bier.",
+    "example_pt": "Às vezes bebemos uma cerveja.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 42,
+    "german": "Wasser",
+    "portuguese": "água",
+    "category": "Nomen",
+    "example_de": "Ich trinke viel Wasser.",
+    "example_pt": "Eu bebo muita água.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 43,
+    "german": "Essen",
+    "portuguese": "comida",
+    "category": "Nomen",
+    "example_de": "Du machst Essen.",
+    "example_pt": "Você faz comida.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 44,
+    "german": "Fleisch",
+    "portuguese": "carne",
+    "category": "Nomen",
+    "example_de": "Ich esse Fleisch.",
+    "example_pt": "Eu como carne.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 45,
+    "german": "Saft",
+    "portuguese": "suco",
+    "category": "Nomen",
+    "example_de": "Du trinkst einen Saft.",
+    "example_pt": "Você bebe um suco.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 46,
+    "german": "Handy",
+    "portuguese": "celular",
+    "category": "Nomen",
+    "example_de": "Ich brauche dein Handy.",
+    "example_pt": "Eu preciso do seu celular.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 47,
+    "german": "Hunger",
+    "portuguese": "fome",
+    "category": "Nomen",
+    "example_de": "Ich habe Hunger.",
+    "example_pt": "Eu tenho fome.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 48,
+    "german": "Durst",
+    "portuguese": "sede",
+    "category": "Nomen",
+    "example_de": "Du hast Durst.",
+    "example_pt": "Você tem sede.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 49,
+    "german": "Zeit",
+    "portuguese": "tempo",
+    "category": "Nomen",
+    "example_de": "Ich habe noch Zeit.",
+    "example_pt": "Eu ainda tenho tempo.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 50,
+    "german": "Tag",
+    "portuguese": "dia",
+    "category": "Nomen",
+    "example_de": "Ich bleibe den ganzen Tag zu Hause.",
+    "example_pt": "Eu fico em casa o dia todo.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 51,
+    "german": "Morgen (Tageszeit)",
+    "portuguese": "manhã",
+    "category": "Nomen",
+    "example_de": "Am nächsten Morgen bin ich müde.",
+    "example_pt": "Na manhã seguinte eu tô cansado.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 52,
+    "german": "Nacht / Abend",
+    "portuguese": "noite",
+    "category": "Nomen",
+    "example_de": "Was machst du heute Abend?",
+    "example_pt": "O que você faz hoje à noite?",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 53,
+    "german": "Woche",
+    "portuguese": "semana",
+    "category": "Nomen",
+    "example_de": "Unter der Woche arbeite ich viel.",
+    "example_pt": "Durante a semana eu trabalho muito.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 54,
+    "german": "Wochenende",
+    "portuguese": "fim de semana",
+    "category": "Nomen",
+    "example_de": "Am Wochenende schlafe ich länger.",
+    "example_pt": "No fim de semana eu durmo mais.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 55,
+    "german": "Nachricht",
+    "portuguese": "mensagem",
+    "category": "Nomen",
+    "example_de": "Du schickst mir eine Nachricht.",
+    "example_pt": "Você me manda uma mensagem.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 56,
+    "german": "Freund / Freunde",
+    "portuguese": "amigo / amigos",
+    "category": "Nomen",
+    "example_de": "Ich treffe meine Freunde.",
+    "example_pt": "Eu encontro meus amigos.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 57,
+    "german": "Film",
+    "portuguese": "filme",
+    "category": "Nomen",
+    "example_de": "Wir schauen einen Film.",
+    "example_pt": "Nós assistimos a um filme.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 58,
+    "german": "Sport",
+    "portuguese": "esporte",
+    "category": "Nomen",
+    "example_de": "Nach dem Sport trinke ich Wasser.",
+    "example_pt": "Depois do esporte eu bebo água.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 59,
+    "german": "Taxi",
+    "portuguese": "táxi",
+    "category": "Nomen",
+    "example_de": "Wir fahren mit dem Taxi nach Hause.",
+    "example_pt": "Nós vamos pra casa de táxi.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 60,
+    "german": "Portugiesisch",
+    "portuguese": "português",
+    "category": "Nomen",
+    "example_de": "Du sprichst Portugiesisch.",
+    "example_pt": "Você fala português.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 61,
+    "german": "Englisch",
+    "portuguese": "inglês",
+    "category": "Nomen",
+    "example_de": "Ich spreche Englisch.",
+    "example_pt": "Eu falo inglês.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 62,
+    "german": "Geld",
+    "portuguese": "dinheiro",
+    "category": "Nomen",
+    "example_de": "Ich brauche Geld.",
+    "example_pt": "Eu preciso de dinheiro.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 63,
+    "german": "Bus",
+    "portuguese": "ônibus",
+    "category": "Nomen",
+    "example_de": "Ich fahre mit dem Bus.",
+    "example_pt": "Eu vou de ônibus.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 64,
+    "german": "Bruder",
+    "portuguese": "irmão",
+    "category": "Nomen",
+    "example_de": "Mein Bruder ist zu Hause.",
+    "example_pt": "Meu irmão tá em casa.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 65,
+    "german": "Person",
+    "portuguese": "pessoa",
+    "category": "Nomen",
+    "example_de": "Die Person steht neben dem Tisch.",
+    "example_pt": "A pessoa tá em pé ao lado da mesa.",
+    "source_note": "",
+    "source_page": 5,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 66,
+    "german": "Computer",
+    "portuguese": "computador",
+    "category": "Nomen",
+    "example_de": "Die Person arbeitet am Computer.",
+    "example_pt": "A pessoa trabalha no computador.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 67,
+    "german": "Tisch",
+    "portuguese": "mesa",
+    "category": "Nomen",
+    "example_de": "Der Tisch ist links.",
+    "example_pt": "A mesa tá à esquerda.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 68,
+    "german": "Stuhl",
+    "portuguese": "cadeira",
+    "category": "Nomen",
+    "example_de": "Die Person sitzt auf dem Stuhl.",
+    "example_pt": "A pessoa tá sentada na cadeira.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 69,
+    "german": "Restaurant",
+    "portuguese": "restaurante",
+    "category": "Nomen",
+    "example_de": "Wir essen im Restaurant.",
+    "example_pt": "Nós comemos no restaurante.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 70,
+    "german": "Musik",
+    "portuguese": "música",
+    "category": "Nomen",
+    "example_de": "Ich höre Musik.",
+    "example_pt": "Eu escuto música.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 71,
+    "german": "Haare",
+    "portuguese": "cabelos",
+    "category": "Nomen",
+    "example_de": "Sie haben schwarze Haare.",
+    "example_pt": "Eles têm cabelos pretos.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 72,
+    "german": "Bluse",
+    "portuguese": "blusa",
+    "category": "Nomen",
+    "example_de": "Sie trägt eine Bluse.",
+    "example_pt": "Ela tá de blusa.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 73,
+    "german": "Sache / etwas",
+    "portuguese": "coisa",
+    "category": "Nomen",
+    "example_de": "Ich will etwas essen.",
+    "example_pt": "Eu quero comer alguma coisa.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 74,
+    "german": "freier Tag / frei haben",
+    "portuguese": "folga",
+    "category": "Nomen",
+    "example_de": "Ich habe morgen frei.",
+    "example_pt": "Eu tenho folga amanhã.",
+    "source_note": "",
+    "source_page": 6,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 75,
+    "german": "heute",
+    "portuguese": "hoje",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich arbeite heute.",
+    "example_pt": "Eu trabalho hoje.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 76,
+    "german": "morgen",
+    "portuguese": "amanhã",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Du kommst morgen.",
+    "example_pt": "Você vem amanhã.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 77,
+    "german": "jetzt",
+    "portuguese": "agora",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich will jetzt kommen.",
+    "example_pt": "Eu quero vir agora.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 78,
+    "german": "später",
+    "portuguese": "mais tarde",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich komme später zu dir.",
+    "example_pt": "Eu vou até você mais tarde.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 79,
+    "german": "früh",
+    "portuguese": "cedo",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich stehe früh auf.",
+    "example_pt": "Eu acordo cedo.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 80,
+    "german": "heute Abend",
+    "portuguese": "hoje à noite",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich gehe heute Abend aus.",
+    "example_pt": "Eu saio hoje à noite.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 81,
+    "german": "morgens",
+    "portuguese": "de manhã",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich trinke morgens Kaffee.",
+    "example_pt": "Eu bebo café de manhã.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 82,
+    "german": "morgen früh",
+    "portuguese": "amanhã cedo",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich arbeite morgen früh.",
+    "example_pt": "Eu trabalho amanhã cedo.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 83,
+    "german": "am nächsten Morgen",
+    "portuguese": "na manhã seguinte",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Am nächsten Morgen bin ich müde.",
+    "example_pt": "Na manhã seguinte eu tô cansado.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 84,
+    "german": "am nächsten Tag",
+    "portuguese": "no dia seguinte",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich habe am nächsten Tag frei.",
+    "example_pt": "Eu tenho folga no dia seguinte.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 85,
+    "german": "danach",
+    "portuguese": "depois",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Danach esse ich etwas.",
+    "example_pt": "Depois eu como alguma coisa.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 86,
+    "german": "vorher",
+    "portuguese": "antes",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ruf mich vorher an.",
+    "example_pt": "Me liga antes.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 87,
+    "german": "zuerst",
+    "portuguese": "primeiro",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Zuerst trinke ich Kaffee.",
+    "example_pt": "Primeiro eu bebo café.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 88,
+    "german": "schon",
+    "portuguese": "já",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich bin schon zu Hause.",
+    "example_pt": "Eu já tô em casa.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 89,
+    "german": "noch",
+    "portuguese": "ainda",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Du bist noch bei der Arbeit.",
+    "example_pt": "Você ainda tá no trabalho.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 90,
+    "german": "noch nicht",
+    "portuguese": "ainda não",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich weiß es noch nicht.",
+    "example_pt": "Eu ainda não sei.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 91,
+    "german": "immer",
+    "portuguese": "sempre",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich trinke immer Wasser.",
+    "example_pt": "Eu sempre bebo água.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 92,
+    "german": "normalerweise",
+    "portuguese": "normalmente",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Normalerweise gehe ich zum Strand.",
+    "example_pt": "Normalmente eu vou pra praia.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 93,
+    "german": "oft / häufig",
+    "portuguese": "frequentemente",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich bin morgens oft müde.",
+    "example_pt": "Eu frequentemente tô cansado de manhã.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 94,
+    "german": "manchmal",
+    "portuguese": "às vezes",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Manchmal bleibe ich zu Hause.",
+    "example_pt": "Às vezes eu fico em casa.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 95,
+    "german": "selten",
+    "portuguese": "raramente",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich trinke selten Bier.",
+    "example_pt": "Eu raramente bebo cerveja.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 96,
+    "german": "nie",
+    "portuguese": "nunca",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich gehe nie ohne Kaffee zur Arbeit.",
+    "example_pt": "Eu nunca vou pro trabalho sem café.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 97,
+    "german": "den ganzen Tag",
+    "portuguese": "o dia todo",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich bleibe den ganzen Tag zu Hause.",
+    "example_pt": "Eu fico em casa o dia todo.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 98,
+    "german": "jeden Tag",
+    "portuguese": "todo dia",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Ich arbeite jeden Tag.",
+    "example_pt": "Eu trabalho todo dia.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 99,
+    "german": "unter der Woche",
+    "portuguese": "durante a semana",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Unter der Woche arbeite ich viel.",
+    "example_pt": "Durante a semana eu trabalho muito.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 100,
+    "german": "am Wochenende",
+    "portuguese": "no fim de semana",
+    "category": "Zeit & Häufigkeit",
+    "example_de": "Am Wochenende schlafe ich länger.",
+    "example_pt": "No fim de semana eu durmo mais.",
+    "source_note": "",
+    "source_page": 7,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 101,
+    "german": "weil",
+    "portuguese": "porque",
+    "category": "Satzbausteine",
+    "example_de": "Ich gehe, weil ich müde bin.",
+    "example_pt": "Eu vou porque tô cansado.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 102,
+    "german": "warum",
+    "portuguese": "por que",
+    "category": "Satzbausteine",
+    "example_de": "Warum gehst du nach Hause?",
+    "example_pt": "Por que você vai pra casa?",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 103,
+    "german": "deshalb",
+    "portuguese": "por isso",
+    "category": "Satzbausteine",
+    "example_de": "Ich bin müde, deshalb gehe ich.",
+    "example_pt": "Eu tô cansado, por isso vou.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 104,
+    "german": "trotzdem",
+    "portuguese": "mesmo assim",
+    "category": "Satzbausteine",
+    "example_de": "Ich bin müde, trotzdem bleibe ich.",
+    "example_pt": "Eu tô cansado, mas mesmo assim fico.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 105,
+    "german": "wenn / falls",
+    "portuguese": "se",
+    "category": "Satzbausteine",
+    "example_de": "Wenn du Zeit hast, komm zu mir.",
+    "example_pt": "Se você tem tempo, vem até mim.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 106,
+    "german": "wenn / wann",
+    "portuguese": "quando",
+    "category": "Satzbausteine",
+    "example_de": "Wenn ich aufstehe, trinke ich Kaffee.",
+    "example_pt": "Quando acordo, eu bebo café.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 107,
+    "german": "während",
+    "portuguese": "enquanto",
+    "category": "Satzbausteine",
+    "example_de": "Während du arbeitest, warte ich.",
+    "example_pt": "Enquanto você trabalha, eu espero.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 108,
+    "german": "bevor",
+    "portuguese": "antes de",
+    "category": "Satzbausteine",
+    "example_de": "Bevor ich gehe, trinke ich Kaffee.",
+    "example_pt": "Antes de ir, eu bebo café.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 109,
+    "german": "nachdem",
+    "portuguese": "depois de",
+    "category": "Satzbausteine",
+    "example_de": "Nachdem ich esse, gehe ich.",
+    "example_pt": "Depois de comer, eu vou.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 110,
+    "german": "ohne",
+    "portuguese": "sem",
+    "category": "Satzbausteine",
+    "example_de": "Ich gehe ohne zu essen.",
+    "example_pt": "Eu vou sem comer.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 111,
+    "german": "was / das, was",
+    "portuguese": "o que",
+    "category": "Satzbausteine",
+    "example_de": "Ich weiß, was du willst.",
+    "example_pt": "Eu sei o que você quer.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 112,
+    "german": "dass / der, die, das",
+    "portuguese": "que",
+    "category": "Satzbausteine",
+    "example_de": "Ich weiß, dass du kommst.",
+    "example_pt": "Eu sei que você vem.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 113,
+    "german": "ob",
+    "portuguese": "se",
+    "category": "Satzbausteine",
+    "example_de": "Ich weiß nicht, ob du kommst.",
+    "example_pt": "Eu não sei se você vem.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 114,
+    "german": "wo",
+    "portuguese": "onde",
+    "category": "Satzbausteine",
+    "example_de": "Ich weiß, wo du wohnst.",
+    "example_pt": "Eu sei onde você mora.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 115,
+    "german": "welcher / welche",
+    "portuguese": "qual",
+    "category": "Satzbausteine",
+    "example_de": "Welchen Film willst du sehen?",
+    "example_pt": "Qual filme você quer assistir?",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 116,
+    "german": "vielleicht",
+    "portuguese": "talvez",
+    "category": "Satzbausteine",
+    "example_de": "Vielleicht bleibe ich zu Hause.",
+    "example_pt": "Talvez eu fique em casa.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 117,
+    "german": "obwohl",
+    "portuguese": "embora",
+    "category": "Satzbausteine",
+    "example_de": "Obwohl ich müde bin, bleibe ich.",
+    "example_pt": "Embora eu esteja cansado, eu fico.",
+    "source_note": "",
+    "source_page": 8,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 118,
+    "german": "mit mir",
+    "portuguese": "comigo",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Du gehst mit mir zum Strand.",
+    "example_pt": "Você vai pra praia comigo.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 119,
+    "german": "mit dir",
+    "portuguese": "com você",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich spreche mit dir.",
+    "example_pt": "Eu falo com você.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 120,
+    "german": "zu mir",
+    "portuguese": "até mim",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Du kommst zu mir.",
+    "example_pt": "Você vem até mim.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 121,
+    "german": "zu dir",
+    "portuguese": "até você",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich komme zu dir.",
+    "example_pt": "Eu venho até você.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 122,
+    "german": "mich / mir",
+    "portuguese": "me",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Du rufst mich an.",
+    "example_pt": "Você me liga.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 123,
+    "german": "dich / dir",
+    "portuguese": "te",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich sehe dich.",
+    "example_pt": "Eu te vejo.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 124,
+    "german": "etwas",
+    "portuguese": "alguma coisa",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich brauche etwas.",
+    "example_pt": "Eu preciso de alguma coisa.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 125,
+    "german": "nichts",
+    "portuguese": "nada",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich habe nichts zu trinken.",
+    "example_pt": "Eu não tenho nada pra beber.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 126,
+    "german": "jemand",
+    "portuguese": "alguém",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich will jemanden anrufen.",
+    "example_pt": "Eu quero ligar pra alguém.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 127,
+    "german": "nur",
+    "portuguese": "só",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich will nur Wasser.",
+    "example_pt": "Eu só quero água.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 128,
+    "german": "mehr",
+    "portuguese": "mais",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich schlafe am Wochenende mehr.",
+    "example_pt": "Eu durmo mais no fim de semana.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 129,
+    "german": "zu viel",
+    "portuguese": "demais",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Wir trinken nicht zu viel.",
+    "example_pt": "Nós não bebemos demais.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 130,
+    "german": "ein bisschen",
+    "portuguese": "um pouco",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich spreche ein bisschen Portugiesisch.",
+    "example_pt": "Eu falo um pouco de português.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 131,
+    "german": "viel",
+    "portuguese": "muito / muita",
+    "category": "Pronomen & kleine Wörter",
+    "example_de": "Ich trinke viel Wasser.",
+    "example_pt": "Eu bebo muita água.",
+    "source_note": "",
+    "source_page": 9,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 132,
+    "german": "müde",
+    "portuguese": "cansado / cansada",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Ich bin heute müde.",
+    "example_pt": "Eu tô cansado hoje.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 133,
+    "german": "gut",
+    "portuguese": "bom / boa",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Der Kaffee ist gut.",
+    "example_pt": "O café é bom.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 134,
+    "german": "schön",
+    "portuguese": "bonito / bonita",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Du findest das schön.",
+    "example_pt": "Você acha isso bonito.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 135,
+    "german": "groß",
+    "portuguese": "grande",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Die Person ist groß.",
+    "example_pt": "A pessoa é grande.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 136,
+    "german": "lustig",
+    "portuguese": "engraçado / engraçada",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Die Person ist lustig.",
+    "example_pt": "A pessoa é engraçada.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 137,
+    "german": "professionell",
+    "portuguese": "profissional",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Sie sehen professionell aus.",
+    "example_pt": "Eles parecem profissionais.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 138,
+    "german": "anders",
+    "portuguese": "diferente",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Ich will etwas anderes machen.",
+    "example_pt": "Eu quero fazer alguma coisa diferente.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 139,
+    "german": "zusammen",
+    "portuguese": "juntos / juntas",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Wir trinken zusammen Kaffee.",
+    "example_pt": "Nós bebemos café juntos.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 140,
+    "german": "sitzend",
+    "portuguese": "sentado / sentada",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Die Person sitzt auf dem Stuhl.",
+    "example_pt": "A pessoa tá sentada na cadeira.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 141,
+    "german": "stehend",
+    "portuguese": "em pé",
+    "category": "Adjektive & Beschreibungen",
+    "example_de": "Die Person steht neben dem Tisch.",
+    "example_pt": "A pessoa tá em pé ao lado da mesa.",
+    "source_note": "",
+    "source_page": 10,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 142,
+    "german": "nach Hause",
+    "portuguese": "pra casa",
+    "category": "Präpositionen & Orte",
+    "example_de": "Ich gehe nach Hause.",
+    "example_pt": "Eu vou pra casa.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 143,
+    "german": "zu Hause",
+    "portuguese": "em casa",
+    "category": "Präpositionen & Orte",
+    "example_de": "Ich bin zu Hause.",
+    "example_pt": "Eu tô em casa.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 144,
+    "german": "zur Arbeit",
+    "portuguese": "pro trabalho",
+    "category": "Präpositionen & Orte",
+    "example_de": "Ich gehe zur Arbeit.",
+    "example_pt": "Eu vou pro trabalho.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 145,
+    "german": "bei der Arbeit",
+    "portuguese": "no trabalho",
+    "category": "Präpositionen & Orte",
+    "example_de": "Du bist bei der Arbeit.",
+    "example_pt": "Você tá no trabalho.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 146,
+    "german": "von der Arbeit",
+    "portuguese": "do trabalho",
+    "category": "Präpositionen & Orte",
+    "example_de": "Ich komme von der Arbeit.",
+    "example_pt": "Eu volto do trabalho.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 147,
+    "german": "zum Strand",
+    "portuguese": "pra praia",
+    "category": "Präpositionen & Orte",
+    "example_de": "Wir gehen zum Strand.",
+    "example_pt": "Nós vamos pra praia.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 148,
+    "german": "in der Nähe von",
+    "portuguese": "perto de",
+    "category": "Präpositionen & Orte",
+    "example_de": "Ich bin in der Nähe der Arbeit.",
+    "example_pt": "Eu tô perto do trabalho.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 149,
+    "german": "weit weg von",
+    "portuguese": "longe de",
+    "category": "Präpositionen & Orte",
+    "example_de": "Das ist weit weg von zu Hause.",
+    "example_pt": "Isso fica longe de casa.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 150,
+    "german": "neben",
+    "portuguese": "ao lado de",
+    "category": "Präpositionen & Orte",
+    "example_de": "Der Stuhl ist neben dem Tisch.",
+    "example_pt": "A cadeira tá ao lado da mesa.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 151,
+    "german": "links von",
+    "portuguese": "à esquerda de",
+    "category": "Präpositionen & Orte",
+    "example_de": "Der Tisch ist links vom Stuhl.",
+    "example_pt": "A mesa tá à esquerda da cadeira.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  },
+  {
+    "id": 152,
+    "german": "rechts von",
+    "portuguese": "à direita de",
+    "category": "Präpositionen & Orte",
+    "example_de": "Die Person ist rechts vom Tisch.",
+    "example_pt": "A pessoa tá à direita da mesa.",
+    "source_note": "",
+    "source_page": 11,
+    "note": "",
+    "conjugation": []
+  }
+]

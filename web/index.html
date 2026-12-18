@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#194c3b">
+  <meta name="description" content="Deine portugiesischen Vokabeln. Karte für Karte, jeden Tag ein bisschen.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Português">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>Português · Dein Lerntrainer</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./stories.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="header"><a href="#" id="brand" aria-label="Zur Startseite"><span class="brand-icon">p<span>.</span></span><span>português<span class="brand-sub">DEIN LERNTRAINER</span></span></a><span class="locale"><i></i> Brasilianisches Portugiesisch</span></header>
+  <div id="account" class="account-bar"></div>
+  <div class="offline-bar"><span id="offline-status" role="status">Offline-Modus wird vorbereitet …</span><button id="update-app" class="text-button" hidden>Neue Version laden</button></div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="app"><div class="loading" role="status">Dein Lernstand wird geladen …</div></main>
+  <footer><span>Um pouco, todo dia.</span><span id="data-status" role="status"></span></footer>
+</body>
+</html>
