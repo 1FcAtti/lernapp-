@@ -58,4 +58,37 @@ begin
  if has_function_privilege('anon','public.sync_offline_progress(jsonb)','EXECUTE') or
    has_function_privilege('authenticated','public.review_flashcard(bigint,boolean,uuid,uuid)','EXECUTE') then raise exception 'role';end if;
 end $test$;
+-- Simulate ten queued attempts, lost HTTP acknowledgement, restart and replay.
+-- Payload is the compact format used by the trainer. No sequence values used.
+do $ten$
+declare
+ actor uuid:=public.single_user_id();
+ base bigint:=9007199254660000;
+ i int; expected int[]:=array[4,5,6,1,1,3,4,3,5,6]; start_phase int[]:=array[5,6,6,1,1,2,3,4,4,5];
+ payload jsonb:='[]'; reply jsonb; retry jsonb;
+ stamp timestamptz:=clock_timestamp()-interval '3 minutes';
+begin
+ for i in 1..10 loop
+  insert into public.flashcards(id,german,portuguese,category) overriding system value
+   values(base+i,'QA '||gen_random_uuid(),'teste '||gen_random_uuid(),'Nomen');
+  insert into public.user_flashcard_progress(user_id,flashcard_id,phase,next_review_at,correct_count,incorrect_count)
+   values(actor,base+i,start_phase[i],stamp-interval '2 days',10,1);
+  payload:=payload||jsonb_build_array(jsonb_build_object('op_id',gen_random_uuid(),'kind','review',
+   'test_id',null,'base_reviewed_at',null,'correct',i not in(1,2,8),'clock','offline',
+   'progress',jsonb_build_object('user_id',actor,'flashcard_id',base+i,'updated_at',stamp+i*interval '1 second')));
+ end loop;
+ reply:=public.sync_offline_progress(payload);
+ retry:=public.sync_offline_progress(payload);
+ if jsonb_array_length(reply)<>10 or jsonb_array_length(retry)<>10 then raise exception 'Missing response';end if;
+ for i in 1..10 loop
+  if reply->(i-1)->>'outcome' is distinct from 'applied' or retry->(i-1)->>'outcome' is distinct from 'duplicate'
+     or reply->(i-1)->'progress' is distinct from retry->(i-1)->'progress'
+     or not exists(select from public.user_flashcard_progress where flashcard_id=base+i and user_id=actor
+        and phase=expected[i] and correct_count+incorrect_count=12 and (mastered_at is not null)=(i=3)
+        and phase1_correct_streak=case when i in(4,5) then 1 else 0 end)
+     or (select count(*) from public.user_review_events where user_id=actor and flashcard_id=base+i)<>1 then
+   raise exception 'Wrong offline replay %',i;
+  end if;
+ end loop;
+end $ten$;
 rollback;
