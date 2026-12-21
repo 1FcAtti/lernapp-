@@ -96,13 +96,26 @@ test('IndexedDB: online load → offline reviews/test → reopened database → 
  cloud.progress.push({...cardProgress(id,new Map()),phase:5,user_id:SINGLE_USER.id});
  await api.synchronize(true);
  const review=await api.reviewCard(id,false,crypto.randomUUID(),null,null);
- assert.equal(review.phase,4);assert.equal(review.outcome,'applied');
+ assert.equal(review.phase,4);assert.equal(review.pendingSync,true);
+ await api.synchronize(true);
  assert.equal(cloud.events.length,21);assert.equal((await db.readLocal()).outbox.length,0);
  failAfterCommit=true;
  const retry=await api.reviewCard(id,false,crypto.randomUUID(),null,review.last_reviewed_at);
  assert.equal(retry.phase,3);assert.equal(retry.pendingSync,true);
+ // Let the first (lost) response arrive before explicitly retrying it.
+ for(let n=0;failAfterCommit&&n<1000;n++)await new Promise(r=>setImmediate(r));
+ assert.equal(failAfterCommit,false);
  assert.equal((await db.readLocal()).outbox.length,1);
  await api.synchronize(true);
  assert.equal(cloud.events.length,22);assert.equal(cloud.progress.at(-1).phase,3);
  assert.equal((await db.readLocal()).outbox.length,0);
+});
+
+test('stale tab cannot append a second answer to another tab’s pending review',()=>{
+ const state=fresh(),now=Date.now();
+ state.snapshot.progress=[{...cardProgress(1,new Map()),phase:5,user_id:SINGLE_USER.id}];
+ const first=applyLocal(state,{id:1,correct:false,eventId:crypto.randomUUID(),expected:null},now);
+ const second=applyLocal(state,{id:1,correct:false,eventId:crypto.randomUUID(),expected:null},now+1000);
+ assert.equal(first.phase,4);assert.equal(second.outcome,'stale');assert.equal(second.phase,4);
+ assert.equal(state.outbox.length,1);assert.equal(state.snapshot.events.length,1);
 });

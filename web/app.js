@@ -144,7 +144,7 @@ async function grade(correct){
   const phaseBefore=session.pending?.phaseBefore||session.correction?.phaseBefore||progressFor(currentCard().id).phase;
   const actor=user.id,active=session,afterTyping=!!session.correction;
   if(!session.pending)session.pending={id:currentCard().id,correct,phaseBefore,expected:progressFor(currentCard().id).last_reviewed_at??null,eventId:crypto.randomUUID(),testId:session.testId||null};
-  const pending=session.pending;persist();busy=true;render();inform('Bewertung wird gespeichert …');
+  const pending=session.pending;busy=true;persist();inform('');
   try{
     const row=session.correction?.recorded?progressFor(pending.id):
       await reviewCard(pending.id,pending.correct,pending.eventId,pending.testId,pending.expected);
@@ -165,9 +165,14 @@ async function grade(correct){
       session.answers.push(pending.correct);
       if(session.answers.length===20){session.mode='result';history.unshift({...score(session.answers),date:new Date().toISOString()});}
       else{session.index++;session.revealed=false;session.draft='';}
-    }else{finishLearningReview(session,pending.id,pending.correct,pending.phaseBefore);if(afterTyping&&session.index<session.ids.length-1){session.index++;session.revealed=false;}}
-    sourceStatus=row.pendingSync?'Abgleich ausstehend':'✓ Gespeichert';
-    inform(row.pendingSync?'Offline gespeichert · Abgleich ausstehend':row.mastered_at?'✓ Dauerhaft gelernt · Phase 6':'Gespeichert · Phase '+row.phase);persist();
+    }else{
+      finishLearningReview(session,pending.id,pending.correct,pending.phaseBefore);
+      const next=session.ids.findIndex((_,i)=>i>session.index&&!session.reviewedSteps.includes(i));
+      const remaining=next<0?session.ids.findIndex((_,i)=>!session.reviewedSteps.includes(i)):next;
+      if(remaining<0)session=null;
+      else{session.index=remaining;session.revealed=false;}
+    }
+    stopSpeech();persist();window.scrollTo(0,0);
   }catch(error){inform(friendlyError(error,'Die Bewertung wurde nicht bestätigt. Bitte erneut speichern.'),true);}
   finally{busy=false;if(user?.id===actor){render();updateStatus();runDeferred();}}
 }
@@ -198,7 +203,12 @@ async function boot(){
     await useSnapshot(snapshot);
     const saved=round||read(uiKey(),{});direction=saved?.direction==='pt-de'?'pt-de':'de-pt';previous=Array.isArray(saved?.previous)?saved.previous:[];session=validSession(saved?.session)?saved.session:null;
     legacySource=read(LEGACY_KEY+':source',null)||crypto.randomUUID();write(LEGACY_KEY+':source',legacySource);
-    reconcile(true);render();updateStatus();stories.resume();
+    reconcile(true);
+    // If the app closed between the durable write and changing screens,
+    // advance the same step without issuing a second review.
+    if(session?.pending&&snapshot.events.some(e=>e.event_id===session.pending.eventId))
+      await grade(session.pending.correct);
+    render();updateStatus();stories.resume();
     if(refresh)void sync(true);
   }catch(error){if(run!==epoch)return;inform('Die Karten konnten nicht geladen werden. Bitte prüfe die Verbindung und versuche es erneut. Dein gespeicherter Lernstand wird nicht gelöscht.',true);app.innerHTML='<div class="loading"><h1>Karten gerade nicht verfügbar.</h1><p>Der Online-Abgleich ist fehlgeschlagen. Ein fehlender Offline-Cache ist nicht unbedingt die Ursache. Bestehende Lernstände bleiben gespeichert.</p><button class="primary" data-action="retry">Erneut laden</button></div>';}
 }
@@ -287,6 +297,15 @@ app.addEventListener('click',handleAction);
 document.querySelector('#account').addEventListener('click',handleAction);
 document.querySelector('#brand').addEventListener('click',event=>{event.preventDefault();if(user&&cards.length&&!busy)goHome();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)return sync(true);});
+window.addEventListener('trainer-review-ack',({detail})=>{
+ if(!user)return;
+ if(detail.stale){inform('Lernstand auf anderem Gerät bereits aktualisiert.');void sync(true);return;}
+ if(busy){refreshRequested=true;return;}
+ const old=session;
+ for(const row of detail.rows)acceptProgress(row);
+ reconcile();
+ if(old!==session||(!session&&!stories.active&&!finished))render();
+});
 window.addEventListener('trainer-review-confirmed',()=>sync(true));
 window.addEventListener('focus',()=>sync(true));
 window.addEventListener('pageshow',()=>sync(true));

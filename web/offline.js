@@ -34,37 +34,72 @@ export async function openTrainer(){
  verify(snapshot);
  return {profile,snapshot,saved,refresh:false};
 }
-// Serialize writes within a tab. Supabase also deduplicates across tabs/devices.
-// Only send intent and conflict metadata, never any client-computed SRS fields.
-let writer=Promise.resolve();
-// A second same-origin tab may regain focus before the first request commits.
-// The signal contains no learning data; recipients always read from Supabase.
+// Only one uploader per window. Every operation already lives in IndexedDB.
+// Other tabs can retry the same IDs safely; the RPC serializes and deduplicates.
+let sending=null,requested=false,retryTimer;
 const reviews=typeof window!=='undefined'&&typeof BroadcastChannel!=='undefined'?
  new BroadcastChannel('portugues-review'):null;
 if(reviews)reviews.onmessage=()=>window.dispatchEvent(new Event('trainer-review-confirmed'));
-function flush(urgent){
- const job=writer.then(async()=>{
-  let answer;
-  for(;;){
-   const batch=(await readLocal()).outbox.slice(0,100);
-   if(!batch.length)return answer;
+function stillSupported(op){
+ const id=op.progress.flashcard_id;
+ return id!==379&&id!==380&&!(id===378&&Date.parse(op.progress.updated_at)<Date.parse('2026-10-24T23:47:27.251239Z'));
+}
+function flush(){
+ requested=true;
+ if(sending)return sending;
+ sending=(async()=>{
+  while(requested&&!offline()){
+   requested=false;
+   const local=await readLocal();
+   if(local.outbox.some(op=>!stillSupported(op))){
+    // v15 had two retired rule cards. Never send obsolete entries to the RPC.
+    await updateLocal(state=>{state.outbox=state.outbox.filter(stillSupported);});
+   }
+   const batch=local.outbox.filter(stillSupported).slice(0,100);
+   if(!batch.length)continue;
+   signal({connection:'Synchronisiere…',pending:local.outbox.length});
+   // Keep the moment of the tap even across long outages, retries and batches.
+   // The server alone assigns the authoritative phase, due time and counters.
    const changes=batch.map(({op_id,kind,correct,test_id,parent_id,base_reviewed_at,progress:{flashcard_id,user_id,updated_at}})=>({
-    op_id,kind,correct,test_id,parent_id,base_reviewed_at,progress:{flashcard_id,user_id,updated_at},
-    clock:op_id===urgent?'server':'offline'
+    op_id,kind,correct,test_id,parent_id,base_reviewed_at,progress:{flashcard_id,user_id,updated_at},clock:'offline'
    }));
    const results=await syncProgress(changes);
    if(!Array.isArray(results)||results.length!==batch.length||results.some((r,i)=>
      r.op_id!==batch[i].op_id||r.progress?.user_id!==SINGLE_USER.id||
      r.progress.flashcard_id!==batch[i].progress.flashcard_id||!['duplicate','applied','stale'].includes(r.outcome)))
     throw Error('Abgleich nicht bestätigt.');
-   await updateLocal(s=>acknowledge(s,results));
-   if(batch.some(op=>op.kind==='review'))reviews?.postMessage('updated');
-   answer=results.find(r=>r.op_id===urgent)||answer;
-   if(batch.length<100)return answer;
+   const {pending,rows}=await updateLocal(state=>{
+    acknowledge(state,results);
+    const ids=new Set(batch.map(op=>op.progress.flashcard_id));
+    return {pending:state.outbox.length,rows:state.snapshot.progress.filter(p=>ids.has(p.flashcard_id))};
+   });
+   if(pending)requested=true;
+   clearTimeout(retryTimer);failures=0;retryAt=0;
+   signal({connection:pending||inFlight?'Synchronisiere…':'Online',pending,lastSync:new Date().toISOString(),error:''});
+   if(batch.some(op=>op.kind==='review')){
+    reviews?.postMessage('updated');
+    const stale=results.some(r=>r.outcome==='stale');
+    globalThis.dispatchEvent?.(new CustomEvent('trainer-review-ack',{detail:{rows,stale}}));
+   }
   }
- });
- writer=job.catch(()=>{});
- return job;
+ })().catch(error=>{
+  // Never drop or regenerate a queued ID on timeout, malformed ACK or lost reply.
+  backoff();
+  signal({connection:offline()?'Offline':'Online',error:'Abgleich ausstehend – lokal gespeichert.'});
+  clearTimeout(retryTimer);
+  if(!offline())retryTimer=setTimeout(deliver,Math.max(1,retryAt-Date.now()));
+  throw error;
+ }).finally(()=>{sending=null;});
+ return sending;
+}
+function backoff(){
+ failures++;retryAt=Date.now()+Math.min(120000,2500*2**Math.min(failures,6));
+}
+function deliver(){
+ if(!offline()&&Date.now()>=retryAt){
+  // flush owns recovery, retry timer, persistent outbox and user-visible status.
+  void flush().catch(()=>{});
+ }
 }
 async function cached(error){
  const local=await readLocal();
@@ -85,10 +120,6 @@ export async function synchronize(force=false){
  inFlight=(async()=>{
   signal({connection:'Synchronisiere…',error:''});
   try{
-   // Retired rule cards must not block the upload of unrelated offline work.
-   await updateLocal(state=>{
-    state.outbox=state.outbox.filter(op=>![379,380].includes(op.progress.flashcard_id)&&!(op.progress.flashcard_id===378&&Date.parse(op.progress.updated_at)<Date.parse('2026-10-24T23:47:27.251239Z')));
-   });
    await flush();
    const {revision,profile:previous}=await readLocal();
    const [profile,remote]=await Promise.all([
@@ -104,34 +135,25 @@ export async function synchronize(force=false){
     if(remote.server_time)state.clockOffset=Date.parse(remote.server_time)-Date.now();
     return mergeSnapshot(state,remote);
    });
-   const local=await readLocal();failures=0;retryAt=0;
+   const local=await readLocal();
+   if(!local.outbox.length){failures=0;retryAt=0;}
    signal({connection:'Online',pending:local.outbox.length,ready:true,lastSync:local.lastSync,error:''});
-   return snapshot;
+   return local.snapshot??snapshot;
   }catch(error){
-   failures++;retryAt=Date.now()+Math.min(120000,5000*2**Math.min(failures,5));
+   if(Date.now()>=retryAt)backoff();
    return cached(error);
   }
  })().finally(()=>{inFlight=null;});
  return inFlight;
 }
 async function save(action){
- const defer=!offline()&&action.kind!=='seen';
- const row=await updateLocal(state=>applyLocal(state,{...action,defer}));
- if(defer){
-  signal({connection:'Synchronisiere…'});
-  let ack;
-  try{ack=await flush(action.eventId);}
-  catch(error){
-   const saved=await cached(error);
-   return {...saved.progress.find(p=>p.flashcard_id===action.id),pendingSync:true};
-  }
-  const local=await readLocal();
-  signal({connection:'Online',pending:local.outbox.length,lastSync:new Date().toISOString(),error:''});
-  const confirmed=local.snapshot.progress.find(p=>p.flashcard_id===action.id);
-  return {...confirmed,outcome:ack?.outcome,before:ack?.before};
- }
- const local=await readLocal();signal({pending:local.outbox.length});
- return action.kind==='seen'?row:{...row,pendingSync:true};
+ const {row,pending,queued}=await updateLocal(state=>{
+  const row=applyLocal(state,action);
+  return {row,pending:state.outbox.length,queued:state.outbox.some(op=>op.op_id===action.eventId)};
+ });
+ signal({pending});
+ if(pending)deliver();
+ return {...row,pendingSync:queued};
 }
 export const markSeen=id=>save({id,kind:'seen',eventId:crypto.randomUUID()});
 export const reviewCard=(id,correct,eventId,testId,expected)=>save({id,correct,eventId,testId,expected});

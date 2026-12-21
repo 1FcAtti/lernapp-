@@ -1,7 +1,7 @@
 import {isDue} from './learning.js';
 export const INTERVAL_DAYS=[1,2,5,10,15,30];
 export const PHASE1_PAUSE=30*60*1000;
-// Offline preview only. Supabase computes each transition from its locked row.
+// Local preview while the queue drains. Supabase computes each transition from its locked row.
 export function reviewTransition(old,correct,date){
  const now=Date.parse(date),due=isDue(old,now);
  let phase=old.phase,next_review_at=old.next_review_at,phase1_correct_streak=old.phase1_correct_streak||0;

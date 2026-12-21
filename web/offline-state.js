@@ -10,19 +10,22 @@ export function newer(a,b){
  if(b?.mastered_at&&win===a)return {...a,mastered_at:b.mastered_at,phase:6,phase1_correct_streak:0,next_review_at:b.next_review_at};
  return win;
 }
-export function applyLocal(state,{id,correct,eventId,testId=null,kind='review',expected,defer=false},now=Date.now()){
+export function applyLocal(state,{id,correct,eventId,testId=null,kind='review',expected},now=Date.now()){
  if(!state.snapshot?.cards.some(c=>c.id===id))throw Error('Karte ist nicht offline gespeichert.');
  const previousEvent=state.snapshot.events.find(e=>e.event_id===eventId);
  const rows=new Map(state.snapshot.progress.map(p=>[p.flashcard_id,p]));
  const old=cardProgress(id,rows);
  if(previousEvent||state.outbox.some(o=>o.op_id===eventId)||(kind==='seen'&&old.first_seen_at))return old;
- const date=new Date(Math.max(now+state.clockOffset,time(old.updated_at)+1)).toISOString();
+ // A different tab may already have rated the card shown on this screen.
+ // Compare instants (ISO Z vs PostgreSQL +00:00) before creating another intent.
+ if(kind==='review'&&expected!==undefined&&time(expected)!==time(old.last_reviewed_at))
+  return {...old,outcome:'stale'};
+ const date=new Date(Math.max(now+state.clockOffset,time(old.last_reviewed_at)+1)).toISOString();
  const parent=kind==='review'&&[...state.outbox].reverse().find(o=>o.kind==='review'&&o.progress.flashcard_id===id);
  const base=kind!=='review'?{}:parent?{parent_id:parent.op_id}:{base_reviewed_at:expected===undefined?old.last_reviewed_at??null:expected};
  const op={op_id:eventId,kind,correct,test_id:testId,...base,progress:{user_id:SINGLE_USER.id,flashcard_id:id,updated_at:date}};
  state.outbox.push(op);
- // Online, persist only the intent before sending. No speculative SRS update.
- if(defer){op.deferred=true;return old;}
+ // The provisional row, event and intent share one durable transaction.
  return project(state,op);
 }
 function project(state,op){
@@ -50,6 +53,8 @@ export function mergeSnapshot(state,remote){
   if(op.deferred)continue;
   const p=op.progress,cloud=rows.get(p.flashcard_id);
   if(op.kind==='seen'&&cloud)rows.set(p.flashcard_id,{...cloud,first_seen_at:cloud.first_seen_at||p.first_seen_at});
+  else if(op.parent_id&&events.has(op.parent_id)&&events.get(op.parent_id).reviewed_at===cloud?.last_reviewed_at)
+   rows.set(p.flashcard_id,p);
   else rows.set(p.flashcard_id,cloud?newer(p,cloud):p);
   if(op.kind==='review'&&!events.has(op.op_id))events.set(op.op_id,{user_id:SINGLE_USER.id,event_id:op.op_id,flashcard_id:p.flashcard_id,correct:op.correct,phase_after:p.phase,reviewed_at:p.updated_at,test_id:op.test_id});
  }

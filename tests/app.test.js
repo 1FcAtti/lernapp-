@@ -14,7 +14,7 @@ const cards=JSON.parse(await readFile(new URL('../data/cards.json',import.meta.u
 const source=(await readFile(new URL('../web/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 const userA=SINGLE_USER;
 const fresh=()=>({cards:structuredClone(cards),progress:new Map(),events:[],imports:[],failAfterCommit:false});
-function createApp({stored={},backend=fresh(),profile=userA,holdSync}={}){
+function createApp({stored={},backend=fresh(),profile=userA,api={},holdSync}={}){
   const state=new Map(Object.entries(stored)),surfaces={},signals={};
   for(const id of ['app','data-status','brand','account','notice'])surfaces[id]={innerHTML:'',textContent:'',hidden:false,classList:{toggle(){}},handlers:{},addEventListener(name,fn){this.handlers[name]=fn;}};
   const actor=userA;
@@ -43,7 +43,7 @@ function createApp({stored={},backend=fresh(),profile=userA,holdSync}={}){
       if(backend.imports.some(i=>i.user_id===actor.id&&i.source_key===sourceKey))return 0;
       backend.imports.push({user_id:actor.id,source_key:sourceKey,legacy_history:history});let count=0;
       for(const id of ids)if(!backend.progress.has(key(id))){mark(id);count++;}return count;
-    }
+    },...api
   });
   vm.runInContext(source,context);
   return {trigger:key=>signals[key](),app:surfaces.app,state,backend,notice:surfaces.notice,
@@ -174,7 +174,7 @@ test('island entry and standalone trainer: refresh running rounds on focus, page
   const current=to.saved().session;
   assert.equal(current.ids[current.index],backend.cards[i+1].id);
   assert.ok(!current.ids.includes(ids[i]));
-  await from.click('next');
+  assert.equal(from.saved().session.ids[from.saved().session.index],backend.cards[i+1].id);
  }
  const restored=createApp({stored:abandoned,backend});await restored.ready();
  assert.deepEqual(restored.saved().session.ids,backend.cards.slice(4).map(c=>c.id));
@@ -195,4 +195,78 @@ test('207 due cards open while boot refresh is blocked; later snapshot prunes th
  release();await click;await t.ready();
  assert.equal(t.saved().session.ids.length,206);
  assert.ok(!t.saved().session.ids.includes(id));
+});
+
+test('cold tab + cached start, 10 immediate answers behind a stalled POST, offline restart, exactly-once retry and focus', {timeout:8000}, async t=>{
+ const {indexedDB}=await import('fake-indexeddb');
+ const savedFetch=globalThis.fetch, savedNav=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+ let online=true,unblock,started,releaseGet,delayed=true,uploads=0;
+ const attempt=new Promise(r=>started=r),blocked=new Promise(r=>unblock=r);
+ const slowGet=new Promise(r=>releaseGet=r);
+ globalThis.indexedDB=indexedDB;
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{get onLine(){return online;}}});
+ t.after(()=>{unblock();releaseGet();globalThis.fetch=savedFetch;if(savedNav)Object.defineProperty(globalThis,'navigator',savedNav);else delete globalThis.navigator;});
+ const api=await import('../web/offline.js?batch-start');
+ const db=await import('../web/offline-db.js');
+ const phases=[5,6,6,1,1,2,3,4,4,5];
+ const progress=cards.slice(0,10).map(({id},i)=>({...learning.cardProgress(id,new Map()),phase:phases[i],user_id:userA.id,
+  first_seen_at:'2025-01-01T00:00:00Z',next_review_at:'2025-01-01T00:00:00Z'}));
+ const remote={cards,progress,events:[],imports:[]};
+ await db.updateLocal(s=>{s.profile=userA;s.snapshot=structuredClone(remote);});
+ const observed=[];
+ globalThis.fetch=async(url,options)=>{
+  if(url==='/api/learning'){
+   const response=Response.json(remote);
+   if(delayed)await slowGet;
+   return response;
+  }
+  assert.equal(url,'/api/sync');
+  const batch=JSON.parse(options.body).changes;
+  const results=batch.map(op=>{
+   assert.equal('phase' in op.progress,false);
+   const p=remote.progress.find(x=>x.flashcard_id===op.progress.flashcard_id);
+   const duplicate=remote.events.some(e=>e.event_id===op.op_id);
+   if(!duplicate){
+    Object.assign(p,reviewTransition(p,op.correct,op.progress.updated_at));
+    p.last_reviewed_at=p.updated_at=op.progress.updated_at;
+    p.correct_count+=Number(op.correct);p.incorrect_count+=Number(!op.correct);
+    remote.events.push({user_id:userA.id,event_id:op.op_id,flashcard_id:p.flashcard_id,phase_after:p.phase,correct:op.correct,reviewed_at:p.last_reviewed_at});
+   }
+   observed.push(op.op_id);
+   return {op_id:op.op_id,outcome:duplicate?'duplicate':'applied',progress:p};
+  });
+  if(++uploads===1){started();await blocked;}
+  return Response.json(results);
+ };
+ const a=createApp({api});
+ const until=async predicate=>{while(!predicate())await new Promise(r=>setImmediate(r));};
+ await until(()=>a.app.innerHTML.includes('fällige Karten lernen'));
+ await a.click('due');
+ for(let i=0;i<10;i++){
+  await a.click('flip');
+  await a.click([0,1,7].includes(i)?'wrong':'right');
+  assert.equal(a.saved().session.index,i+1);
+  if(!i)await attempt;
+  if(i===5)online=false;
+ }
+ const s=await db.readLocal();
+ assert.equal(s.outbox.length,10);
+ assert.deepEqual(s.snapshot.progress.map(p=>p.phase),[4,5,6,1,1,3,4,3,5,6]);
+ assert.ok(s.snapshot.progress[2].mastered_at);
+ assert.equal(s.snapshot.progress[3].phase1_correct_streak,1);
+ // Start a new instance offline with the old window's server ACK still missing.
+ const next=await import('../web/offline.js?restart');
+ const b=createApp({api:next});
+ await until(()=>b.app.innerHTML.includes('Karte 1 von 142'));
+ assert.equal(b.saved().session.ids[0],cards[10].id);
+ online=true;delayed=false;
+ await b.trigger('focus');
+ assert.equal(remote.events.length,10);
+ assert.equal(observed.length,11); // one retry for the already committed first ID
+ assert.equal(new Set(observed).size,10);
+ assert.equal((await db.readLocal()).outbox.length,0);
+ unblock();releaseGet();
+ await api.synchronize(true);
+ assert.deepEqual((await db.readLocal()).snapshot.progress,remote.progress);
+ assert.equal(remote.events.length,10);
 });
