@@ -1,7 +1,7 @@
 import {createStories} from './stories.js';
 import {pastCardHtml} from './past-card.js';
 import { selectTest, score, escapeHtml as esc, validCards } from './core.js';
-import { loadProfile, loadLearning, markSeen, reviewCard, importLegacy, synchronize, getSyncStatus, saveUI, loadUI } from './offline.js';
+import { openTrainer, markSeen, reviewCard, importLegacy, synchronize, getSyncStatus, saveUI } from './offline.js';
 import {installPWA} from './pwa.js';
 import {cardProgress,isDue,completedTests} from './learning.js';
 import {phaseGroups,reviewTime,nextReviewLabel,completedCards,finishedCategory} from './phase-view.js';
@@ -193,13 +193,13 @@ async function useSnapshot(snapshot){
 async function boot(){
   const run=++epoch;app.innerHTML='<div class="loading" role="status">Dein Lernstand wird geladen …</div>';
   try{
-    const profile=await loadProfile();if(run!==epoch)return;
+    const {profile,snapshot,saved:round,refresh}=await openTrainer();if(run!==epoch)return;
     user=profile;session=null;cards=[];seen=new Set();progressRows=new Map();accountView();
-    const actor=user.id,snapshot=await loadLearning();if(run!==epoch||user?.id!==actor)return;
     await useSnapshot(snapshot);
-    const saved=await loadUI()||read(uiKey(),{});direction=saved?.direction==='pt-de'?'pt-de':'de-pt';previous=Array.isArray(saved?.previous)?saved.previous:[];session=validSession(saved?.session)?saved.session:null;
+    const saved=round||read(uiKey(),{});direction=saved?.direction==='pt-de'?'pt-de':'de-pt';previous=Array.isArray(saved?.previous)?saved.previous:[];session=validSession(saved?.session)?saved.session:null;
     legacySource=read(LEGACY_KEY+':source',null)||crypto.randomUUID();write(LEGACY_KEY+':source',legacySource);
     reconcile(true);render();updateStatus();stories.resume();
+    if(refresh)void sync(true);
   }catch(error){if(run!==epoch)return;inform('Die Karten konnten nicht geladen werden. Bitte prüfe die Verbindung und versuche es erneut. Dein gespeicherter Lernstand wird nicht gelöscht.',true);app.innerHTML='<div class="loading"><h1>Karten gerade nicht verfügbar.</h1><p>Der Online-Abgleich ist fehlgeschlagen. Ein fehlender Offline-Cache ist nicht unbedingt die Ursache. Bestehende Lernstände bleiben gespeichert.</p><button class="primary" data-action="retry">Erneut laden</button></div>';}
 }
 function reconcile(restoring=false){
@@ -262,12 +262,13 @@ async function handleAction(event){
   if(action==='retry-grade')return grade(session.pending.correct);
   if(action==='test')return startTest();
   if(action==='category'||action==='due'){
-    if(action==='due'){
-      await sync(true);
-      if(session||busy||stories.active||finished||selectedPhase!==null)return;
-    }
+    if(session||stories.active||finished||selectedPhase!==null)return;
     const selected=action==='due'?dueCards():categoryCards(button.dataset.category);if(!selected.length)return;
-    session={mode:'learn',category:action==='due'?'Fällige Karten':button.dataset.category,ids:selected.map(c=>c.id),index:0,revealed:false,reviewedSteps:[],retrySteps:{}};persist();render();window.scrollTo(0,0);return;
+    session={mode:'learn',category:action==='due'?'Fällige Karten':button.dataset.category,ids:selected.map(c=>c.id),index:0,revealed:false,reviewedSteps:[],retrySteps:{}};persist();render();window.scrollTo(0,0);
+    // Never hold the round behind a network request. Reconcile this same
+    // session when newer data arrives, even if the request was already running.
+    if(action==='due'&&!syncing)void sync();
+    return;
   }
   if(action==='right'||action==='wrong')return grade(action==='right');
   if(!session)return;

@@ -14,7 +14,7 @@ const cards=JSON.parse(await readFile(new URL('../data/cards.json',import.meta.u
 const source=(await readFile(new URL('../web/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
 const userA=SINGLE_USER;
 const fresh=()=>({cards:structuredClone(cards),progress:new Map(),events:[],imports:[],failAfterCommit:false});
-function createApp({stored={},backend=fresh(),profile=userA}={}){
+function createApp({stored={},backend=fresh(),profile=userA,holdSync}={}){
   const state=new Map(Object.entries(stored)),surfaces={},signals={};
   for(const id of ['app','data-status','brand','account','notice'])surfaces[id]={innerHTML:'',textContent:'',hidden:false,classList:{toggle(){}},handlers:{},addEventListener(name,fn){this.handlers[name]=fn;}};
   const actor=userA;
@@ -23,13 +23,12 @@ function createApp({stored={},backend=fresh(),profile=userA}={}){
   const context=vm.createContext({
     ...core,...learning,...phases,...practice,createStories:()=>({close(){},resume(){},sync(){},active:false}),stopSpeech(){},speakPortuguese(){},esc:core.escapeHtml,crypto:webcrypto,URLSearchParams,structuredClone,
     installPWA(){},getSyncStatus:()=>({connection:'Online',pending:0}),saveUI:async()=>{},loadUI:async()=>null,
-    synchronize:async()=>({cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()]),events:structuredClone(backend.events),imports:structuredClone(backend.imports)}),
+    synchronize:async()=>{if(holdSync)await holdSync;return ({cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()]),events:structuredClone(backend.events),imports:structuredClone(backend.imports)})},
     location:{hash:'',pathname:'/',search:''},
     document:{hidden:false,querySelector:s=>surfaces[s.slice(1)],addEventListener(k,fn){signals[k]=fn;}},
     localStorage:{getItem:k=>state.get(k)||null,setItem:(k,v)=>state.set(k,v)},
     window:{scrollTo(){},addEventListener(k,fn){signals[k]=fn;},history:{replaceState(){}}},setTimeout,clearTimeout,setInterval(){},console,
-    loadProfile:async()=>{if(profile instanceof Error)throw profile;return profile;},
-    loadLearning:async()=>({cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()].filter(p=>p.user_id===userA.id)),events:structuredClone(backend.events.filter(e=>e.user_id===userA.id)),imports:structuredClone(backend.imports.filter(i=>i.user_id===userA.id))}),
+    openTrainer:async()=>{if(profile instanceof Error)throw profile;return {profile,refresh:true,snapshot:{cards:structuredClone(backend.cards),progress:structuredClone([...backend.progress.values()].filter(p=>p.user_id===userA.id)),events:structuredClone(backend.events.filter(e=>e.user_id===userA.id)),imports:structuredClone(backend.imports.filter(i=>i.user_id===userA.id))}}},
     markSeen:async id=>structuredClone(mark(id)),
     reviewCard:async(id,correct,eventId,testId)=>{
       const p=mark(id);
@@ -180,4 +179,20 @@ test('island entry and standalone trainer: refresh running rounds on focus, page
  const restored=createApp({stored:abandoned,backend});await restored.ready();
  assert.deepEqual(restored.saved().session.ids,backend.cards.slice(4).map(c=>c.id));
  assert.equal(backend.events.length,4);
+});
+
+test('207 due cards open while boot refresh is blocked; later snapshot prunes the active card',async()=>{
+ let release;
+ const backend=fresh();
+ backend.cards=[...cards,...cards.slice(0,55).map(c=>({...c,id:10000+c.id}))];
+ const t=createApp({backend,holdSync:new Promise(r=>release=r)});
+ await t.ready();
+ assert.match(t.app.innerHTML,/207 fällige Karten/);
+ const click=t.click('due');await t.ready();
+ assert.equal(t.saved().session.ids.length,207);
+ const id=t.saved().session.ids[0];
+ backend.progress.set(userA.id+':'+id,{...learning.cardProgress(id,new Map()),user_id:userA.id,phase:5,next_review_at:'2099-12-01T00:00:00Z'});
+ release();await click;await t.ready();
+ assert.equal(t.saved().session.ids.length,206);
+ assert.ok(!t.saved().session.ids.includes(id));
 });

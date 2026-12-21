@@ -12,7 +12,28 @@ function verify(snapshot){
  if(!validCards(snapshot.cards)||!Array.isArray(snapshot.progress)||!Array.isArray(snapshot.events)||!Array.isArray(snapshot.imports))throw Error('Ungültige Kartendaten.');
  if([...snapshot.progress,...snapshot.events,...snapshot.imports].some(p=>p.user_id!==SINGLE_USER.id))throw Error('Unerwartete Benutzer-ID.');
 }
-export async function loadProfile(){const local=await readLocal();return local.profile||cloudProfile();}
+// Fast path: one IndexedDB read for the last verified snapshot and outbox.
+// The caller renders before scheduling a network refresh. Only a genuinely
+// empty cache needs an initial download. v16 deferred intents survive updates.
+export async function openTrainer(){
+ const [local,round]=await Promise.all([readLocal(),readLocal('round')]);
+ const saved=round.ui??local.ui;
+ if(local.profile?.id===SINGLE_USER.id&&local.profile.username===SINGLE_USER.username&&local.snapshot){
+  let valid=true;
+  try{verify(local.snapshot);}catch{valid=false;}
+  if(valid){
+   const snapshot=local.outbox.some(o=>o.deferred)?await updateLocal(offlinePreview):local.snapshot;
+   signal({ready:true,connection:offline()?'Offline':'Synchronisiere…',pending:local.outbox.length,lastSync:local.lastSync});
+   return {profile:local.profile,snapshot,saved,refresh:true};
+  }
+ }
+ if(offline())throw Error('Für den ersten Abruf bitte online gehen.');
+ const snapshot=await synchronize(true);
+ const {profile}=await readLocal();
+ if(!profile||profile.id!==SINGLE_USER.id)throw Error('Unbekannter Lernstand');
+ verify(snapshot);
+ return {profile,snapshot,saved,refresh:false};
+}
 // Serialize writes within a tab. Supabase also deduplicates across tabs/devices.
 // Only send intent and conflict metadata, never any client-computed SRS fields.
 let writer=Promise.resolve();
@@ -53,7 +74,6 @@ async function cached(error){
  if(!snapshot&&error)throw error;
  return snapshot;
 }
-export const loadLearning=()=>synchronize(true);
 export async function synchronize(force=false){
  if(inFlight){
   if(!force)return inFlight;
@@ -70,9 +90,12 @@ export async function synchronize(force=false){
     state.outbox=state.outbox.filter(op=>![379,380].includes(op.progress.flashcard_id)&&!(op.progress.flashcard_id===378&&Date.parse(op.progress.updated_at)<Date.parse('2026-10-24T23:47:27.251239Z')));
    });
    await flush();
-   const profile=await cloudProfile();
-   const {revision}=await readLocal();
-   const remote=await cloudLearning();verify(remote);
+   const {revision,profile:previous}=await readLocal();
+   const [profile,remote]=await Promise.all([
+    previous?.id===SINGLE_USER.id&&previous.username===SINGLE_USER.username?previous:cloudProfile(),
+    cloudLearning()
+   ]);
+   verify(remote);
    const snapshot=await updateLocal(state=>{
     // Never roll back a newer ACK or download that landed while this GET ran.
     if(state.revision!==revision)return state.snapshot;
@@ -113,5 +136,5 @@ async function save(action){
 export const markSeen=id=>save({id,kind:'seen',eventId:crypto.randomUUID()});
 export const reviewCard=(id,correct,eventId,testId,expected)=>save({id,correct,eventId,testId,expected});
 export async function importLegacy(...args){if(offline())throw Error('Für die Übernahme alter Daten bitte online gehen.');await synchronize(true);return cloudImport(...args);}
-export async function saveUI(value){await updateLocal(state=>{state.ui=value;});}
-export async function loadUI(){return (await readLocal()).ui;}
+// A tap or keystroke must not rewrite all cards and years of review history.
+export async function saveUI(value){await updateLocal(state=>{state.ui=value;},'round');}
